@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PetVida | Pet Shop e Clínica Veterinária</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <nav class="navbar container">
+
+            <a href="#" class="logo">
+                <span>🐾</span> PetVida
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#sobre">Sobre nós</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+
+            <a href="#agendamento" class="btn-primary">
+                Agendar consulta
+            </a>
+
+        </nav>
+    </header>
+
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="hero" id="inicio">
+
+        <div class="container hero-content">
+
+            <div class="hero-text">
+
+                <span class="tag">🐾 Cuidado e carinho em cada detalhe</span>
+
+                <h1>
+                    Seu pet merece o
+                    <span>melhor cuidado!</span>
+                </h1>
+
+                <p>
+                    Tudo o que seu melhor amigo precisa em um só lugar.
+                    Consultas veterinárias, exames, produtos e muito carinho.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#agendamento" class="btn-primary">
+                        Agendar agora
+                    </a>
+
+                    <a href="#servicos" class="btn-secondary">
+                        Conhecer serviços
+                    </a>
+
+                </div>
+
+                <div class="hero-info">
+                    <span>❤️ Amor pelos animais</span>
+                    <span>🩺 Atendimento veterinário</span>
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=900"
+                    alt="Cachorro recebendo cuidados">
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DESTAQUE DE AGENDAMENTO -->
+    <section class="appointment" id="agendamento">
+
+        <div class="container appointment-content">
+
+            <div class="appointment-text">
+
+                <span class="tag">AGENDAMENTO ONLINE</span>
+
+                <h2>
+                    Cuide da saúde do seu pet
+                    sem sair de casa!
+                </h2>
+
+                <p>
+                    Agende consultas veterinárias e exames para seu
+                    cachorro ou gatinho de maneira rápida e prática.
+                </p>
+
+                <a href="#form-agendamento" class="btn-white">
+                    Marcar consulta agora →
+                </a>
+
+            </div>
+
+            <div class="appointment-icon">
+                🐶
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SERVIÇOS -->
+    <section class="services container" id="servicos">
+
+        <div class="section-title">
+
+            <span class="tag">NOSSOS SERVIÇOS</span>
+
+            <h2>Tudo para o bem-estar do seu pet</h2>
+
+            <p>
+                Oferecemos cuidados especiais para quem faz parte da sua família.
+            </p>
+
+        </div>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <div class="service-icon">🩺</div>
+                <h3>Consultas</h3>
+                <p>Atendimento veterinário para acompanhar a saúde do seu pet.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔬</div>
+                <h3>Exames</h3>
+                <p>Exames laboratoriais e avaliações para diagnósticos.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💉</div>
+                <h3>Vacinação</h3>
+                <p>Proteção e prevenção para manter seu animal saudável.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">✂️</div>
+                <h3>Banho e tosa</h3>
+                <p>Higiene, beleza e cuidado especial para seu companheiro.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FORMULÁRIO DE AGENDAMENTO -->
+    <section class="booking container" id="form-agendamento">
+
+        <div class="section-title">
+
+            <span class="tag">AGENDE ONLINE</span>
+
+            <h2>Agende um atendimento</h2>
+
+            <p>Preencha os dados abaixo para solicitar seu agendamento.</p>
+
+        </div>
+
+        <form id="bookingForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Nome do tutor</label>
+                    <input type="text" placeholder="Seu nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nome do pet</label>
+                    <input type="text" placeholder="Nome do animal" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de animal</label>
+                    <select required>
+                        <option value="">Selecione</option>
+                        <option>Cachorro</option>
+                        <option>Gato</option>
+                        <option>Outro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de atendimento</label>
+                    <select required>
+                        <option value="">Selecione</option>
+                        <option>Consulta veterinária</option>
+                        <option>Exame</option>
+                        <option>Vacinação</option>
+                        <option>Banho e tosa</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Data desejada</label>
+                    <input type="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Telefone</label>
+                    <input type="tel" placeholder="(67) 99999-9999" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Solicitar agendamento
+            </button>
+
+            <p id="formMessage"></p>
+
+        </form>
+
+    </section>
+
+
+    <!-- SOBRE -->
+    <section class="about" id="sobre">
+
+        <div class="container about-content">
+
+            <div>
+                <span class="tag">SOBRE A PETVIDA</span>
+
+                <h2>Mais que um pet shop, uma família!</h2>
+
+                <p>
+                    Nossa missão é proporcionar saúde, conforto e
+                    qualidade de vida para os animais, oferecendo
+                    atendimento especializado e muito carinho.
+                </p>
+            </div>
+
+            <div class="about-highlight">
+                <h3>🐾 Amor em primeiro lugar</h3>
+                <p>Seu melhor amigo merece todo cuidado do mundo.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RODAPÉ -->
+    <footer id="contato">
+
+        <div class="container footer-content">
+
+            <div>
+                <a href="#" class="logo">
+                    🐾 PetVida
+                </a>
+                <p>Cuidando de quem faz sua vida mais feliz.</p>
+            </div>
+
+            <div>
+                <h3>Contato</h3>
+                <p>Campo Grande - MS</p>
+                <p>Telefone: (67) 99999-9999</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 PetVida. Todos os direitos reservados.
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
