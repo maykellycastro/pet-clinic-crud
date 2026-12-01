@@ -5,115 +5,301 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>PetVida | Pet Shop e Clínica Veterinária</title>
+    <title>PetVida</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="public/assets/css/style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-    <!-- CABEÇALHO -->
+    <!-- HEADER -->
     <header>
         <nav class="navbar container">
 
-            <a href="#" class="logo">
-                <span>🐾</span> PetVida
+            <a href="#inicio" class="logo">
+                <i class="fa-solid fa-paw"></i>
+                PetVida
             </a>
 
             <ul class="nav-links">
                 <li><a href="#inicio">Início</a></li>
+                <li><a href="#produtos">Produtos</a></li>
                 <li><a href="#servicos">Serviços</a></li>
-                <li><a href="#sobre">Sobre nós</a></li>
-                <li><a href="#contato">Contato</a></li>
+                <li><a href="#agendamento">Consultas</a></li>
+                <li><a href="#sobre">Sobre</a></li>
             </ul>
 
-            <a href="#agendamento" class="btn-primary">
-                Agendar consulta
-            </a>
+            <div class="nav-actions">
+                
+                <a href="#agendamento" class="btn-primary">
+                    Agendar consulta
+                </a>
+
+                <button class="cart-button" id="cartButton" >
+                    <i class="fa-solid fa-user"></i>
+                </button>
+                    
+               
+            </div>
 
         </nav>
     </header>
 
 
-    <!-- BANNER PRINCIPAL -->
+    <!-- HERO -->
     <section class="hero" id="inicio">
 
         <div class="container hero-content">
 
             <div class="hero-text">
 
-                <span class="tag">🐾 Cuidado e carinho em cada detalhe</span>
+                <span class="tag">
+                    <i class="fa-solid fa-paw"></i>
+                    Tudo para seu melhor amigo
+                </span>
 
                 <h1>
-                    Seu pet merece o
-                    <span>melhor cuidado!</span>
+                    Amor, cuidado e
+                    <span>saúde para seu pet!</span>
                 </h1>
 
                 <p>
-                    Tudo o que seu melhor amigo precisa em um só lugar.
-                    Consultas veterinárias, exames, produtos e muito carinho.
+                    Encontre os melhores produtos para seu animal,
+                    agende consultas veterinárias e cuide de quem
+                    faz parte da sua família.
                 </p>
 
                 <div class="hero-buttons">
 
-                    <a href="#agendamento" class="btn-primary">
-                        Agendar agora
+                    <a href="#produtos" class="btn-primary">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        Comprar produtos
                     </a>
 
-                    <a href="#servicos" class="btn-secondary">
-                        Conhecer serviços
+                    <a href="#agendamento" class="btn-secondary">
+                        Agendar consulta
                     </a>
 
                 </div>
 
                 <div class="hero-info">
-                    <span>❤️ Amor pelos animais</span>
-                    <span>🩺 Atendimento veterinário</span>
+                    <span><i class="fa-solid fa-heart"></i> Amor pelos animais</span>
+                    <span><i class="fa-solid fa-stethoscope"></i> Cuidado veterinário</span>
                 </div>
 
             </div>
 
-            <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=900"
-                    alt="Cachorro recebendo cuidados">
-            </div>
+            <!-- <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=1000" alt="Cachorro feliz">
+            </div> -->
 
         </div>
 
     </section>
 
 
-    <!-- DESTAQUE DE AGENDAMENTO -->
+    <!-- CATEGORIAS -->
+    <section class="categories container">
+
+        <div class="section-title">
+            <span class="tag">EXPLORE NOSSA LOJA</span>
+            <h2>O que seu pet precisa?</h2>
+            <p>Produtos selecionados para cuidar de cada detalhe.</p>
+        </div>
+
+        <div class="category-grid">
+
+            <a href="#produtos" class="category-card" data-category="racao">
+                <div class="category-icon">🥣</div>
+                <h3>Rações</h3>
+                <p>Alimentação</p>
+            </a>
+
+            <a href="#produtos" class="category-card" data-category="acessorios">
+                <div class="category-icon">🦴</div>
+                <h3>Acessórios</h3>
+                <p>Coleiras e guias</p>
+            </a>
+
+            <a href="#produtos" class="category-card" data-category="brinquedos">
+                <div class="category-icon">🎾</div>
+                <h3>Brinquedos</h3>
+                <p>Diversão garantida</p>
+            </a>
+
+            <a href="#produtos" class="category-card" data-category="higiene">
+                <div class="category-icon">🧴</div>
+                <h3>Higiene</h3>
+                <p>Limpeza e cuidado</p>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUTOS -->
+    <section class="products-section" id="produtos">
+
+        <div class="container">
+
+            <div class="section-title">
+                <span class="tag">NOSSA LOJA</span>
+                <h2>Produtos para seu melhor amigo</h2>
+                <p>Confira alguns dos nossos produtos especiais.</p>
+            </div>
+
+            <div class="product-filters">
+
+                <button class="filter-btn active" data-filter="todos">Todos</button>
+                <button class="filter-btn" data-filter="racao">Rações</button>
+                <button class="filter-btn" data-filter="acessorios">Acessórios</button>
+                <button class="filter-btn" data-filter="brinquedos">Brinquedos</button>
+                <button class="filter-btn" data-filter="higiene">Higiene</button>
+
+            </div>
+
+            <div class="product-grid">
+
+                <!-- PRODUTO 1 -->
+                <article class="product-card" data-category="racao">
+
+                    <div class="product-image">
+                        <span class="product-tag">Mais vendido</span>
+                        <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=600"
+                            alt="Ração para cachorro">
+                    </div>
+
+                    <div class="product-info">
+                        <span class="product-category">Alimentação</span>
+                        <h3>Ração Premium para Cães</h3>
+                        <p class="product-description">Nutrição completa para seu cachorro.</p>
+
+                        <div class="product-bottom">
+                            <strong>R$ 89,90</strong>
+                            <button class="add-cart" data-name="Ração Premium para Cães" data-price="89.90">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUTO 2 -->
+                <article class="product-card" data-category="acessorios">
+
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600"
+                            alt="Acessório para cachorro">
+                    </div>
+
+                    <div class="product-info">
+                        <span class="product-category">Acessórios</span>
+                        <h3>Coleira Ajustável</h3>
+                        <p class="product-description">Conforto e segurança nos passeios.</p>
+
+                        <div class="product-bottom">
+                            <strong>R$ 39,90</strong>
+                            <button class="add-cart" data-name="Coleira Ajustável" data-price="39.90">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUTO 3 -->
+                <article class="product-card" data-category="brinquedos">
+
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1535294435445-d7249524ef2e?w=600"
+                            alt="Brinquedo para cachorro">
+                    </div>
+
+                    <div class="product-info">
+                        <span class="product-category">Brinquedos</span>
+                        <h3>Brinquedo Interativo</h3>
+                        <p class="product-description">Diversão para seu companheiro.</p>
+
+                        <div class="product-bottom">
+                            <strong>R$ 29,90</strong>
+                            <button class="add-cart" data-name="Brinquedo Interativo" data-price="29.90">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUTO 4 -->
+                <article class="product-card" data-category="higiene">
+
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1601758123927-196a8f7e4b6c?w=600"
+                            alt="Produtos de higiene pet">
+                    </div>
+
+                    <div class="product-info">
+                        <span class="product-category">Higiene</span>
+                        <h3>Kit de Higiene Pet</h3>
+                        <p class="product-description">Cuidados especiais no dia a dia.</p>
+
+                        <div class="product-bottom">
+                            <strong>R$ 49,90</strong>
+                            <button class="add-cart" data-name="Kit de Higiene Pet" data-price="49.90">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </article>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- BANNER DE CONSULTAS -->
     <section class="appointment" id="agendamento">
 
         <div class="container appointment-content">
 
             <div class="appointment-text">
 
-                <span class="tag">AGENDAMENTO ONLINE</span>
+                <span class="tag">CLÍNICA VETERINÁRIA</span>
 
                 <h2>
-                    Cuide da saúde do seu pet
-                    sem sair de casa!
+                    A saúde do seu pet merece atenção especial!
                 </h2>
 
                 <p>
-                    Agende consultas veterinárias e exames para seu
-                    cachorro ou gatinho de maneira rápida e prática.
+                    Agende consultas, exames e vacinas sem sair de casa.
+                    Escolha o atendimento e solicite seu horário.
                 </p>
 
-                <a href="#form-agendamento" class="btn-white">
-                    Marcar consulta agora →
+                <a href="#bookingForm" class="btn-white">
+                    Agendar atendimento
+                    <i class="fa-solid fa-arrow-right"></i>
                 </a>
 
             </div>
 
             <div class="appointment-icon">
-                🐶
+                <i class="fa-solid fa-user-doctor"></i>
             </div>
 
         </div>
@@ -125,15 +311,9 @@
     <section class="services container" id="servicos">
 
         <div class="section-title">
-
             <span class="tag">NOSSOS SERVIÇOS</span>
-
-            <h2>Tudo para o bem-estar do seu pet</h2>
-
-            <p>
-                Oferecemos cuidados especiais para quem faz parte da sua família.
-            </p>
-
+            <h2>Cuidado completo para seu pet</h2>
+            <p>Profissionais e serviços dedicados ao bem-estar animal.</p>
         </div>
 
         <div class="service-grid">
@@ -141,25 +321,29 @@
             <div class="service-card">
                 <div class="service-icon">🩺</div>
                 <h3>Consultas</h3>
-                <p>Atendimento veterinário para acompanhar a saúde do seu pet.</p>
+                <p>Atendimento veterinário e acompanhamento da saúde.</p>
+                <a href="#bookingForm">Agendar agora →</a>
             </div>
 
             <div class="service-card">
                 <div class="service-icon">🔬</div>
                 <h3>Exames</h3>
-                <p>Exames laboratoriais e avaliações para diagnósticos.</p>
+                <p>Solicitação e acompanhamento de exames veterinários.</p>
+                <a href="#bookingForm">Agendar agora →</a>
             </div>
 
             <div class="service-card">
                 <div class="service-icon">💉</div>
                 <h3>Vacinação</h3>
-                <p>Proteção e prevenção para manter seu animal saudável.</p>
+                <p>Prevenção e proteção para seu melhor amigo.</p>
+                <a href="#bookingForm">Agendar agora →</a>
             </div>
 
             <div class="service-card">
                 <div class="service-icon">✂️</div>
                 <h3>Banho e tosa</h3>
-                <p>Higiene, beleza e cuidado especial para seu companheiro.</p>
+                <p>Higiene, beleza e muito carinho para seu animal.</p>
+                <a href="#bookingForm">Agendar agora →</a>
             </div>
 
         </div>
@@ -167,17 +351,13 @@
     </section>
 
 
-    <!-- FORMULÁRIO DE AGENDAMENTO -->
-    <section class="booking container" id="form-agendamento">
+    <!-- FORMULÁRIO -->
+    <!-- <section class="booking container">
 
         <div class="section-title">
-
-            <span class="tag">AGENDE ONLINE</span>
-
-            <h2>Agende um atendimento</h2>
-
-            <p>Preencha os dados abaixo para solicitar seu agendamento.</p>
-
+            <span class="tag">AGENDAMENTO ONLINE</span>
+            <h2>Marque um atendimento</h2>
+            <p>Preencha as informações para solicitar seu agendamento.</p>
         </div>
 
         <form id="bookingForm">
@@ -185,57 +365,58 @@
             <div class="form-grid">
 
                 <div class="form-group">
-                    <label>Nome do tutor</label>
-                    <input type="text" placeholder="Seu nome" required>
+                    <label for="tutor">Nome do tutor</label>
+                    <input type="text" id="tutor" placeholder="Seu nome completo" required>
                 </div>
 
                 <div class="form-group">
-                    <label>Nome do pet</label>
-                    <input type="text" placeholder="Nome do animal" required>
+                    <label for="pet">Nome do animal</label>
+                    <input type="text" id="pet" placeholder="Nome do seu pet" required>
                 </div>
 
                 <div class="form-group">
-                    <label>Tipo de animal</label>
-                    <select required>
+                    <label for="animal">Tipo de animal</label>
+                    <select id="animal" required>
                         <option value="">Selecione</option>
-                        <option>Cachorro</option>
-                        <option>Gato</option>
-                        <option>Outro</option>
+                        <option value="Cachorro">Cachorro</option>
+                        <option value="Gato">Gato</option>
+                        <option value="Outro">Outro</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label>Tipo de atendimento</label>
-                    <select required>
+                    <label for="service">Tipo de atendimento</label>
+                    <select id="service" required>
                         <option value="">Selecione</option>
-                        <option>Consulta veterinária</option>
-                        <option>Exame</option>
-                        <option>Vacinação</option>
-                        <option>Banho e tosa</option>
+                        <option value="Consulta veterinária">Consulta veterinária</option>
+                        <option value="Exame">Exame</option>
+                        <option value="Vacinação">Vacinação</option>
+                        <option value="Banho e tosa">Banho e tosa</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label>Data desejada</label>
-                    <input type="date" required>
+                    <label for="date">Data desejada</label>
+                    <input type="date" id="date" required>
                 </div>
 
                 <div class="form-group">
-                    <label>Telefone</label>
-                    <input type="tel" placeholder="(67) 99999-9999" required>
+                    <label for="phone">Telefone</label>
+                    <input type="tel" id="phone" placeholder="(67) 99999-9999" required>
                 </div>
 
             </div>
 
             <button type="submit" class="btn-primary">
                 Solicitar agendamento
+                <i class="fa-solid fa-calendar-check"></i>
             </button>
 
             <p id="formMessage"></p>
 
         </form>
 
-    </section>
+    </section> -->
 
 
     <!-- SOBRE -->
@@ -249,14 +430,20 @@
                 <h2>Mais que um pet shop, uma família!</h2>
 
                 <p>
-                    Nossa missão é proporcionar saúde, conforto e
-                    qualidade de vida para os animais, oferecendo
-                    atendimento especializado e muito carinho.
+                    A PetVida nasceu para facilitar a vida de quem ama
+                    os animais. Reunimos produtos, serviços e cuidados
+                    veterinários em um só lugar.
+                </p>
+
+                <p>
+                    Nosso objetivo é proporcionar praticidade,
+                    saúde e qualidade de vida para seu melhor amigo.
                 </p>
             </div>
 
             <div class="about-highlight">
-                <h3>🐾 Amor em primeiro lugar</h3>
+                <i class="fa-solid fa-heart"></i>
+                <h3>Amor em primeiro lugar</h3>
                 <p>Seu melhor amigo merece todo cuidado do mundo.</p>
             </div>
 
@@ -265,22 +452,31 @@
     </section>
 
 
-    <!-- RODAPÉ -->
+    <!-- FOOTER -->
     <footer id="contato">
 
         <div class="container footer-content">
 
             <div>
-                <a href="#" class="logo">
-                    🐾 PetVida
+                <a href="#inicio" class="logo">
+                    <i class="fa-solid fa-paw"></i> PetVida
                 </a>
+
                 <p>Cuidando de quem faz sua vida mais feliz.</p>
+            </div>
+
+            <div>
+                <h3>Links rápidos</h3>
+                <a href="#produtos">Produtos</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#agendamento">Consultas</a>
             </div>
 
             <div>
                 <h3>Contato</h3>
                 <p>Campo Grande - MS</p>
-                <p>Telefone: (67) 99999-9999</p>
+                <p>(67) 99999-9999</p>
+                <p>contato@petvida.com.br</p>
             </div>
 
         </div>
@@ -292,7 +488,40 @@
     </footer>
 
 
-    <script src="script.js"></script>
+    <!-- MODAL DO CARRINHO -->
+    <div class="cart-overlay" id="cartOverlay">
+
+        <div class="cart-modal">
+
+            <div class="cart-header">
+                <h2>Meu carrinho</h2>
+
+                <button id="closeCart" aria-label="Fechar carrinho">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="cartItems" class="cart-items">
+                <p class="empty-cart">Seu carrinho está vazio.</p>
+            </div>
+
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <strong id="cartTotal">R$ 0,00</strong>
+                </div>
+
+                <button class="btn-primary" id="checkoutButton">
+                    Finalizar pedido
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="public/assets/js/script.js"></script>
 
 </body>
 
