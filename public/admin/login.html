@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | PetVida</title>
+
+    <link rel="stylesheet" href="../assets/css/admin/login.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <!-- Lado da apresentação -->
+        <section class="login-banner">
+
+            <a href="index.php" class="logo">
+                <i class="fa-solid fa-paw"></i>
+                <span>PetVida</span>
+            </a>
+
+            <div class="banner-content">
+                <span class="banner-tag">Cuidado e carinho em cada detalhe</span>
+
+                <h1>
+                    Seu pet merece
+                    <span>o melhor cuidado.</span>
+                </h1>
+
+                <p>
+                    Acesse sua conta e tenha tudo o que seu melhor amigo
+                    precisa em um só lugar.
+                </p>
+
+                <div class="banner-features">
+                    <div>
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Saúde e bem-estar</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>Agendamentos online</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Produtos para seu pet</span>
+                    </div>
+                </div>
+            </div>
+
+            <span class="banner-footer">
+                Cuidando de quem faz parte da sua família. 🐾
+            </span>
+
+        </section>
+
+
+        <!-- Formulário de login -->
+        <section class="login-form-section">
+
+            <div class="login-card">
+
+                <div class="mobile-logo">
+                    <i class="fa-solid fa-paw"></i>
+                    <span>PetVida</span>
+                </div>
+
+                <div class="form-header">
+                    <span class="welcome">BEM-VINDO DE VOLTA!</span>
+
+                    <h2>Entre na sua conta</h2>
+
+                    <p>
+                        Informe seus dados para continuar.
+                    </p>
+                </div>
+
+                <form action="#" method="POST" id="loginForm">
+
+                    <div class="input-group">
+                        <label for="email">E-mail</label>
+
+                        <div class="input-box">
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input type="email" id="email" name="email" placeholder="seuemail@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="senha">Senha</label>
+
+                        <div class="input-box">
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+
+                            <button type="button" class="toggle-password" id="togglePassword"
+                                aria-label="Mostrar senha">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember">
+                            <input type="checkbox" name="lembrar">
+                            <span>Lembrar de mim</span>
+                        </label>
+
+                        <a href="#" class="forgot-password">
+                            Esqueceu a senha?
+                        </a>
+                    </div>
+
+                    
+                    <a href="dashboard.html" type="submit" class="login-button">
+                         Entrar na minha conta
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </form>
+
+                <div class="register-link">
+                    <p>
+                        Ainda não tem uma conta?
+                        <a href="cadastro.html">Cadastre-se</a>
+                    </p>
+                </div>
+
+                <a href="../../index.html" class="back-home">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar para o início
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../assets/js/admin/login.js"></script>
+
+</body>
+
+</html>

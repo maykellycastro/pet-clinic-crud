@@ -87,257 +87,256 @@ categoryCards.forEach(card => {
    ELEMENTOS DO CARRINHO
 ================================= */
 
-const cartButton = document.getElementById("cartButton");
-const cartOverlay = document.getElementById("cartOverlay");
-const closeCart = document.getElementById("closeCart");
+// const cartButton = document.getElementById("cartButton");
+// const cartOverlay = document.getElementById("cartOverlay");
+// const closeCart = document.getElementById("closeCart");
 
-const cartItems = document.getElementById("cartItems");
-const cartCount = document.getElementById("cartCount");
-const cartTotal = document.getElementById("cartTotal");
+// const cartItems = document.getElementById("cartItems");
+// const cartCount = document.getElementById("cartCount");
+// const cartTotal = document.getElementById("cartTotal");
 
-const checkoutButton = document.getElementById("checkoutButton");
+// const checkoutButton = document.getElementById("checkoutButton");
 
 
 /* =================================
    ABRIR E FECHAR CARRINHO
 ================================= */
 
-cartButton.addEventListener("click", () => {
-    cartOverlay.classList.add("active");
-});
+// cartButton.addEventListener("click", () => {
+//     cartOverlay.classList.add("active");
+// });
 
-closeCart.addEventListener("click", () => {
-    cartOverlay.classList.remove("active");
-});
+// closeCart.addEventListener("click", () => {
+//     cartOverlay.classList.remove("active");
+// });
 
-// Fecha quando clicar fora do carrinho
-cartOverlay.addEventListener("click", event => {
+// cartOverlay.addEventListener("click", event => {
 
-    if (event.target === cartOverlay) {
-        cartOverlay.classList.remove("active");
-    }
+//     if (event.target === cartOverlay) {
+//         cartOverlay.classList.remove("active");
+//     }
 
-});
+// });
 
 // Fecha com a tecla ESC
-document.addEventListener("keydown", event => {
+// document.addEventListener("keydown", event => {
 
-    if (event.key === "Escape") {
-        cartOverlay.classList.remove("active");
-    }
+//     if (event.key === "Escape") {
+//         cartOverlay.classList.remove("active");
+//     }
 
-});
+// });
 
 
 /* =================================
    ADICIONAR PRODUTOS
 ================================= */
 
-const addButtons = document.querySelectorAll(".add-cart");
+// const addButtons = document.querySelectorAll(".add-cart");
 
-addButtons.forEach(button => {
+// addButtons.forEach(button => {
 
-    button.addEventListener("click", () => {
+//     button.addEventListener("click", () => {
 
-        const nome = button.dataset.name;
-        const preco = Number(button.dataset.price);
+//         const nome = button.dataset.name;
+//         const preco = Number(button.dataset.price);
 
-        const produtoExistente = carrinho.find(item => {
-            return item.nome === nome;
-        });
+//         const produtoExistente = carrinho.find(item => {
+//             return item.nome === nome;
+//         });
 
-        if (produtoExistente) {
+//         if (produtoExistente) {
 
-            produtoExistente.quantidade++;
+//             produtoExistente.quantidade++;
 
-        } else {
+//         } else {
 
-            carrinho.push({
-                nome: nome,
-                preco: preco,
-                quantidade: 1
-            });
+//             carrinho.push({
+//                 nome: nome,
+//                 preco: preco,
+//                 quantidade: 1
+//             });
 
-        }
+//         }
 
-        atualizarCarrinho();
+//         atualizarCarrinho();
 
-        // Pequeno feedback visual
-        const textoOriginal = button.innerHTML;
+//         // Pequeno feedback visual
+//         const textoOriginal = button.innerHTML;
 
-        button.innerHTML = '<i class="fa-solid fa-check"></i>';
+//         button.innerHTML = '<i class="fa-solid fa-check"></i>';
 
-        setTimeout(() => {
-            button.innerHTML = textoOriginal;
-        }, 700);
+//         setTimeout(() => {
+//             button.innerHTML = textoOriginal;
+//         }, 700);
 
-    });
+//     });
 
-});
+// });
 
 
 /* =================================
    ATUALIZAR CARRINHO
 ================================= */
 
-function atualizarCarrinho() {
+// function atualizarCarrinho() {
 
-    cartItems.innerHTML = "";
+//     cartItems.innerHTML = "";
 
-    let total = 0;
-    let quantidadeTotal = 0;
+//     let total = 0;
+//     let quantidadeTotal = 0;
 
-    if (carrinho.length === 0) {
+//     if (carrinho.length === 0) {
 
-        cartItems.innerHTML = `
-            <p class="empty-cart">
-                Seu carrinho está vazio.
-            </p>
-        `;
+//         cartItems.innerHTML = `
+//             <p class="empty-cart">
+//                 Seu carrinho está vazio.
+//             </p>
+//         `;
 
-    }
+//     }
 
-    carrinho.forEach((produto, index) => {
+//     carrinho.forEach((produto, index) => {
 
-        const subtotal = produto.preco * produto.quantidade;
+//         const subtotal = produto.preco * produto.quantidade;
 
-        total += subtotal;
-        quantidadeTotal += produto.quantidade;
+//         total += subtotal;
+//         quantidadeTotal += produto.quantidade;
 
-        const item = document.createElement("div");
+//         const item = document.createElement("div");
 
-        item.classList.add("cart-item");
+//         item.classList.add("cart-item");
 
-        item.innerHTML = `
+//         item.innerHTML = `
 
-            <div>
-                <h4>${produto.nome}</h4>
+//             <div>
+//                 <h4>${produto.nome}</h4>
 
-                <p>${moeda.format(produto.preco)}</p>
-            </div>
+//                 <p>${moeda.format(produto.preco)}</p>
+//             </div>
 
-            <div class="cart-item-actions">
+//             <div class="cart-item-actions">
 
-                <button
-                    class="decrease-item"
-                    data-index="${index}"
-                    aria-label="Diminuir quantidade"
-                >-</button>
+//                 <button
+//                     class="decrease-item"
+//                     data-index="${index}"
+//                     aria-label="Diminuir quantidade"
+//                 >-</button>
 
-                <span>${produto.quantidade}</span>
+//                 <span>${produto.quantidade}</span>
 
-                <button
-                    class="increase-item"
-                    data-index="${index}"
-                    aria-label="Aumentar quantidade"
-                >+</button>
+//                 <button
+//                     class="increase-item"
+//                     data-index="${index}"
+//                     aria-label="Aumentar quantidade"
+//                 >+</button>
 
-                <button
-                    class="remove-item"
-                    data-index="${index}"
-                    aria-label="Remover produto"
-                >
-                    <i class="fa-solid fa-trash"></i>
-                </button>
+//                 <button
+//                     class="remove-item"
+//                     data-index="${index}"
+//                     aria-label="Remover produto"
+//                 >
+//                     <i class="fa-solid fa-trash"></i>
+//                 </button>
 
-            </div>
+//             </div>
 
-        `;
+//         `;
 
-        cartItems.appendChild(item);
+//         cartItems.appendChild(item);
 
-    });
+//     });
 
-    cartCount.textContent = quantidadeTotal;
+//     cartCount.textContent = quantidadeTotal;
 
-    cartTotal.textContent = moeda.format(total);
+//     cartTotal.textContent = moeda.format(total);
 
-}
+// }
 
 
 /* =================================
    ALTERAR QUANTIDADE E REMOVER
 ================================= */
 
-cartItems.addEventListener("click", event => {
+// cartItems.addEventListener("click", event => {
 
-    const index = Number(
-        event.target.closest("button")?.dataset.index
-    );
+//     const index = Number(
+//         event.target.closest("button")?.dataset.index
+//     );
 
-    if (!Number.isInteger(index) || !carrinho[index]) {
-        return;
-    }
+//     if (!Number.isInteger(index) || !carrinho[index]) {
+//         return;
+//     }
 
-    const button = event.target.closest("button");
+//     const button = event.target.closest("button");
 
-    if (button.classList.contains("increase-item")) {
+//     if (button.classList.contains("increase-item")) {
 
-        carrinho[index].quantidade++;
+//         carrinho[index].quantidade++;
 
-    }
+//     }
 
-    else if (button.classList.contains("decrease-item")) {
+//     else if (button.classList.contains("decrease-item")) {
 
-        carrinho[index].quantidade--;
+//         carrinho[index].quantidade--;
 
-        if (carrinho[index].quantidade <= 0) {
-            carrinho.splice(index, 1);
-        }
+//         if (carrinho[index].quantidade <= 0) {
+//             carrinho.splice(index, 1);
+//         }
 
-    }
+//     }
 
-    else if (button.classList.contains("remove-item")) {
+//     else if (button.classList.contains("remove-item")) {
 
-        carrinho.splice(index, 1);
+//         carrinho.splice(index, 1);
 
-    }
+//     }
 
-    atualizarCarrinho();
+//     atualizarCarrinho();
 
-});
+// });
 
 
 /* =================================
    FINALIZAR PEDIDO
 ================================= */
 
-checkoutButton.addEventListener("click", () => {
+// checkoutButton.addEventListener("click", () => {
 
-    if (carrinho.length === 0) {
+//     if (carrinho.length === 0) {
 
-        alert("Seu carrinho está vazio!");
+//         alert("Seu carrinho está vazio!");
 
-        return;
+//         return;
 
-    }
+//     }
 
-    const total = carrinho.reduce((soma, produto) => {
+//     const total = carrinho.reduce((soma, produto) => {
 
-        return soma + produto.preco * produto.quantidade;
+//         return soma + produto.preco * produto.quantidade;
 
-    }, 0);
+//     }, 0);
 
-    const resumo = carrinho.map(produto => {
+//     const resumo = carrinho.map(produto => {
 
-        return `${produto.nome} - ${produto.quantidade} unidade(s)`;
+//         return `${produto.nome} - ${produto.quantidade} unidade(s)`;
 
-    }).join("\n");
+//     }).join("\n");
 
-    alert(
-        "PEDIDO SIMULADO COM SUCESSO!\n\n" +
-        resumo +
-        "\n\nTotal: " + moeda.format(total) +
-        "\n\nEsta é uma demonstração. Nenhum pagamento foi realizado."
-    );
+//     alert(
+//         "PEDIDO SIMULADO COM SUCESSO!\n\n" +
+//         resumo +
+//         "\n\nTotal: " + moeda.format(total) +
+//         "\n\nEsta é uma demonstração. Nenhum pagamento foi realizado."
+//     );
 
-    carrinho = [];
+//     carrinho = [];
 
-    atualizarCarrinho();
+//     atualizarCarrinho();
 
-    cartOverlay.classList.remove("active");
+//     cartOverlay.classList.remove("active");
 
-});
+// });
 
 
 /* =================================

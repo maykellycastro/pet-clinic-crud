@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | PetVida</title>
+
+    <link rel="stylesheet" href="../assets/css/admin/dashboard.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-paw"></i>
+            <h2>Pet<span>Vida</span></h2>
+        </div>
+
+        <div class="menu-title">MENU PRINCIPAL</div>
+
+        <nav>
+            <a href="dashboard.php" class="menu-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="clientes.php" class="menu-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Clientes</span>
+            </a>
+
+            <a href="animais.php" class="menu-link">
+                <i class="fa-solid fa-dog"></i>
+                <span>Animais</span>
+            </a>
+
+            <a href="consultas.php" class="menu-link">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Consultas</span>
+            </a>
+
+            <a href="veterinarios.php" class="menu-link">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span>Veterinários</span>
+            </a>
+
+            <div class="menu-title">LOJA</div>
+
+            <a href="produtos.php" class="menu-link">
+                <i class="fa-solid fa-box"></i>
+                <span>Produtos</span>
+            </a>
+
+            <a href="categorias.php" class="menu-link">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categorias</span>
+            </a>
+
+            <a href="pedidos.php" class="menu-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Pedidos</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../index.php" class="menu-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Voltar ao site</span>
+            </a>
+
+            <a href="../login.php" class="menu-link logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Bem-vindo ao painel administrativo do PetVida!</p>
+                </div>
+            </div>
+
+            <div class="admin-profile">
+                <div class="notification">
+                    <i class="fa-regular fa-bell"></i>
+                    <span></span>
+                </div>
+
+                <div class="admin-info">
+                    <div class="admin-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <strong>Administrador</strong>
+                        <small>Gerenciador</small>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="welcome">
+            <div>
+                <h2>Olá, administrador!</h2>
+                <p>Acompanhe o que está acontecendo no PetVida hoje.</p>
+            </div>
+
+            <div class="welcome-icon">
+                <i class="fa-solid fa-paw"></i>
+            </div>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div>
+                    <p>Total de clientes</p>
+                    <h2>128</h2>
+                    <small>Clientes cadastrados</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-dog"></i>
+                </div>
+
+                <div>
+                    <p>Pets cadastrados</p>
+                    <h2>196</h2>
+                    <small>Animais registrados</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <div>
+                    <p>Consultas hoje</p>
+                    <h2>12</h2>
+                    <small>Agendamentos do dia</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+
+                <div>
+                    <p>Pedidos pendentes</p>
+                    <h2>08</h2>
+                    <small>Aguardando processamento</small>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel appointments">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Consultas recentes</h3>
+                        <p>Últimos agendamentos realizados</p>
+                    </div>
+
+                    <a href="consultas.php">Ver todas</a>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pet</th>
+                                <th>Serviço</th>
+                                <th>Horário</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong>Thor</strong>
+                                    <small>Maria Silva</small>
+                                </td>
+                                <td>Consulta geral</td>
+                                <td>09:00</td>
+                                <td><span class="status confirmed">Confirmada</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Luna</strong>
+                                    <small>João Santos</small>
+                                </td>
+                                <td>Vacinação</td>
+                                <td>10:30</td>
+                                <td><span class="status pending">Pendente</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Mel</strong>
+                                    <small>Ana Costa</small>
+                                </td>
+                                <td>Banho e tosa</td>
+                                <td>13:00</td>
+                                <td><span class="status confirmed">Confirmada</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <strong>Bob</strong>
+                                    <small>Pedro Lima</small>
+                                </td>
+                                <td>Retorno</td>
+                                <td>15:00</td>
+                                <td><span class="status cancelled">Cancelada</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="panel quick-actions">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Acesso rápido</h3>
+                        <p>Atalhos administrativos</p>
+                    </div>
+                </div>
+
+                <a href="clientes.php" class="action-link">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Cadastrar cliente</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="animais.php" class="action-link">
+                    <i class="fa-solid fa-paw"></i>
+                    <span>Cadastrar animal</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="consultas.php" class="action-link">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                    <span>Gerenciar consultas</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+                <a href="produtos.php" class="action-link">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Adicionar produto</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 PetVida - Sistema de Gestão Pet Shop e Clínica Veterinária.</p>
+        </footer>
+
+    </main>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="../assets/js/admin/dashboard.js"></script>
+
+</body>
+</html>
