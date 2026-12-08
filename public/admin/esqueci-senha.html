@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recuperar senha | PetVida</title>
+
+    <link rel="stylesheet" href="../assets/css/admin/esqueci-senha.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <main class="recovery-container">
+
+        <section class="recovery-card">
+
+            <a href="login.html" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar ao login
+            </a>
+
+            <div class="logo">
+                <i class="fa-solid fa-paw"></i>
+                <h1>Pet<span>Vida</span></h1>
+            </div>
+
+            <div class="icon-container">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <div class="heading">
+                <h2>Esqueceu sua senha?</h2>
+
+                <p>
+                    Não se preocupe! Informe seu e-mail cadastrado
+                    e enviaremos instruções para redefinir sua senha.
+                </p>
+            </div>
+
+            <form id="recoveryForm">
+
+                <div class="form-group">
+                    <label for="email">E-mail cadastrado</label>
+
+                    <div class="input-container">
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Digite seu e-mail"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Enviar instruções
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+                <div id="message" class="message"></div>
+
+            </form>
+
+            <div class="help-text">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Seus dados estão protegidos.</span>
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 PetVida - Cuidando de quem faz parte da sua família.
+        </footer>
+
+    </main>
+
+    <script src="../assets/js/admin/esqueci-senha.js"></script>
+
+</body>
+</html>
