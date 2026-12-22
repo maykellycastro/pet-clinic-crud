@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Categorias | PetVida</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../assets/css/componentes.css">
+    <link rel="stylesheet" href="../assets/css/admin/dashboard.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-paw"></i>
+            <h2>Pet<span>Vida</span></h2>
+        </div>
+
+        <nav aria-label="Menu do painel">
+            <div class="menu-title">Clínica</div>
+
+            <a href="dashboard.html" class="menu-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="clientes.html" class="menu-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Clientes</span>
+            </a>
+
+            <a href="animais.html" class="menu-link">
+                <i class="fa-solid fa-dog"></i>
+                <span>Animais</span>
+            </a>
+
+            <a href="consultas.html" class="menu-link">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Consultas</span>
+            </a>
+
+            <a href="veterinarios.html" class="menu-link">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span>Veterinários</span>
+            </a>
+
+            <div class="menu-title">Loja</div>
+
+            <a href="produtos.html" class="menu-link">
+                <i class="fa-solid fa-box"></i>
+                <span>Produtos</span>
+            </a>
+
+            <a href="categorias.html" class="menu-link active" aria-current="page">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categorias</span>
+            </a>
+
+            <a href="pedidos.html" class="menu-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Pedidos</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../../index.html" class="menu-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Voltar ao site</span>
+            </a>
+
+            <a href="login.html" class="menu-link logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h1>Categorias</h1>
+                    <p>Grupos que organizam os produtos da loja</p>
+                </div>
+            </div>
+
+            <div class="admin-info">
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <small>Gerenciador</small>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="panel">
+
+            <div class="toolbar">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" data-busca placeholder="Buscar categoria" aria-label="Buscar categoria">
+                </div>
+
+                <button type="button" class="btn-primary" data-abrir="modal-categoria" data-novo>
+                    <i class="fa-solid fa-plus"></i>
+                    Nova categoria
+                </button>
+
+            </div>
+
+            <p class="list-count" data-contador data-singular="categoria" data-plural="categorias">4 categorias</p>
+
+            <div class="table-container">
+                <table class="tabela-cartoes">
+                    <thead>
+                        <tr>
+                            <th>Categoria</th>
+                            <th>Descrição</th>
+                            <th class="col-numero">Produtos</th>
+                            <th class="col-acoes">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <!-- PHP: repita um <tr> destes para cada categoria que vier do banco -->
+                    <tbody id="lista-categorias">
+
+                        <tr data-registro data-id="1" data-nome="Rações" data-descricao="Alimentação e petiscos">
+                            <td><strong data-campo="nome">Rações</strong></td>
+                            <td data-rotulo="Descrição" data-campo="descricao" data-sem-valor="Sem descrição">Alimentação e petiscos</td>
+                            <td data-rotulo="Produtos" class="col-numero" data-demo-novo="0">2</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-categoria" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="2" data-nome="Acessórios" data-descricao="Coleiras, guias e camas">
+                            <td><strong data-campo="nome">Acessórios</strong></td>
+                            <td data-rotulo="Descrição" data-campo="descricao" data-sem-valor="Sem descrição">Coleiras, guias e camas</td>
+                            <td data-rotulo="Produtos" class="col-numero" data-demo-novo="0">2</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-categoria" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="3" data-nome="Brinquedos" data-descricao="Diversão e enriquecimento">
+                            <td><strong data-campo="nome">Brinquedos</strong></td>
+                            <td data-rotulo="Descrição" data-campo="descricao" data-sem-valor="Sem descrição">Diversão e enriquecimento</td>
+                            <td data-rotulo="Produtos" class="col-numero" data-demo-novo="0">1</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-categoria" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="4" data-nome="Higiene" data-descricao="Banho, limpeza e cuidado">
+                            <td><strong data-campo="nome">Higiene</strong></td>
+                            <td data-rotulo="Descrição" data-campo="descricao" data-sem-valor="Sem descrição">Banho, limpeza e cuidado</td>
+                            <td data-rotulo="Produtos" class="col-numero" data-demo-novo="0">1</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-categoria" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="empty-state" data-vazio hidden>Nenhuma categoria encontrada. Tente outra busca ou cadastre uma nova.</p>
+
+        </section>
+
+        <footer>
+            <p>© 2026 PetVida - Sistema de Gestão Pet Shop e Clínica Veterinária.</p>
+        </footer>
+
+    </main>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- CADASTRAR E EDITAR (id vazio = novo, id preenchido = edição) -->
+    <dialog class="modal" id="modal-categoria" aria-labelledby="titulo-categoria"
+        data-titulo-novo="Nova categoria" data-titulo-editar="Editar categoria">
+        <div class="modal-body">
+
+            <div class="modal-header">
+                <h2 id="titulo-categoria" data-titulo>Nova categoria</h2>
+
+                <button type="button" class="btn-icon" data-fechar aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form action="categorias_salvar.php" method="post"
+                data-demo="salvar" data-demo-lista="lista-categorias" data-demo-aviso="Categoria salva.">
+
+                <input type="hidden" name="id">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="categoria-nome">Nome da categoria</label>
+                        <input type="text" id="categoria-nome" name="nome" required autofocus>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="categoria-descricao">Descrição <small>(opcional)</small></label>
+                        <input type="text" id="categoria-descricao" name="descricao">
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" data-fechar>Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar categoria</button>
+                </div>
+
+            </form>
+
+        </div>
+    </dialog>
+
+
+    <!-- EXCLUIR -->
+    <dialog class="modal" id="modal-excluir" aria-labelledby="titulo-excluir">
+        <div class="modal-body">
+
+            <div class="modal-header">
+                <h2 id="titulo-excluir">Excluir categoria</h2>
+            </div>
+
+            <p class="modal-text">A categoria <strong data-nome-registro></strong> será apagada. Não dá para desfazer.</p>
+
+            <form action="categorias_excluir.php" method="post" class="modal-actions"
+                data-demo="excluir" data-demo-lista="lista-categorias" data-demo-aviso="Categoria excluída.">
+
+                <input type="hidden" name="id">
+
+                <button type="button" class="btn-cancel" data-fechar>Cancelar</button>
+                <button type="submit" class="btn-danger">Excluir categoria</button>
+
+            </form>
+
+        </div>
+    </dialog>
+
+
+    <!-- PHP: escreva aqui dentro a mensagem de sucesso ou de erro. Vazio, não aparece -->
+    <div class="aviso" id="aviso" role="status"></div>
+
+    <script src="../assets/js/menu.js"></script>
+    <script src="../assets/js/crud.js"></script>
+
+    <!-- Modo demonstração: apague esta linha quando o PHP desta página estiver pronto -->
+    <script src="../assets/js/demo.js"></script>
+
+</body>
+</html>

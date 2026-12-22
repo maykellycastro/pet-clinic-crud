@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,14 +6,15 @@
 
     <title>Dashboard | PetVida</title>
 
-    <link rel="stylesheet" href="../assets/css/admin/dashboard.css">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../assets/css/componentes.css">
+    <link rel="stylesheet" href="../assets/css/admin/dashboard.css">
 </head>
 
 <body>
@@ -26,47 +26,47 @@
             <h2>Pet<span>Vida</span></h2>
         </div>
 
-        <div class="menu-title">MENU PRINCIPAL</div>
+        <nav aria-label="Menu do painel">
+            <div class="menu-title">Clínica</div>
 
-        <nav>
-            <a href="dashboard.php" class="menu-link active">
+            <a href="dashboard.html" class="menu-link active" aria-current="page">
                 <i class="fa-solid fa-house"></i>
                 <span>Dashboard</span>
             </a>
 
-            <a href="clientes.php" class="menu-link">
+            <a href="clientes.html" class="menu-link">
                 <i class="fa-solid fa-users"></i>
                 <span>Clientes</span>
             </a>
 
-            <a href="animais.php" class="menu-link">
+            <a href="animais.html" class="menu-link">
                 <i class="fa-solid fa-dog"></i>
                 <span>Animais</span>
             </a>
 
-            <a href="consultas.php" class="menu-link">
+            <a href="consultas.html" class="menu-link">
                 <i class="fa-solid fa-calendar-check"></i>
                 <span>Consultas</span>
             </a>
 
-            <a href="veterinarios.php" class="menu-link">
+            <a href="veterinarios.html" class="menu-link">
                 <i class="fa-solid fa-user-doctor"></i>
                 <span>Veterinários</span>
             </a>
 
-            <div class="menu-title">LOJA</div>
+            <div class="menu-title">Loja</div>
 
-            <a href="produtos.php" class="menu-link">
+            <a href="produtos.html" class="menu-link">
                 <i class="fa-solid fa-box"></i>
                 <span>Produtos</span>
             </a>
 
-            <a href="categorias.php" class="menu-link">
+            <a href="categorias.html" class="menu-link">
                 <i class="fa-solid fa-layer-group"></i>
                 <span>Categorias</span>
             </a>
 
-            <a href="pedidos.php" class="menu-link">
+            <a href="pedidos.html" class="menu-link">
                 <i class="fa-solid fa-cart-shopping"></i>
                 <span>Pedidos</span>
             </a>
@@ -91,31 +91,24 @@
         <header class="topbar">
 
             <div class="topbar-left">
-                <button class="menu-toggle" id="menuToggle">
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
                     <i class="fa-solid fa-bars"></i>
                 </button>
 
                 <div>
                     <h1>Dashboard</h1>
-                    <p>Bem-vindo ao painel administrativo do PetVida!</p>
+                    <p>Resumo da clínica e da loja</p>
                 </div>
             </div>
 
-            <div class="admin-profile">
-                <div class="notification">
-                    <i class="fa-regular fa-bell"></i>
-                    <span></span>
+            <div class="admin-info">
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user"></i>
                 </div>
 
-                <div class="admin-info">
-                    <div class="admin-avatar">
-                        <i class="fa-solid fa-user"></i>
-                    </div>
-
-                    <div>
-                        <strong>Administrador</strong>
-                        <small>Gerenciador</small>
-                    </div>
+                <div>
+                    <strong>Administrador</strong>
+                    <small>Gerenciador</small>
                 </div>
             </div>
 
@@ -132,6 +125,7 @@
             </div>
         </section>
 
+        <!-- PHP: estes números virão de um SELECT COUNT(*) em cada tabela -->
         <section class="stats">
 
             <div class="stat-card">
@@ -141,7 +135,7 @@
 
                 <div>
                     <p>Total de clientes</p>
-                    <h2>128</h2>
+                    <h2>6</h2>
                     <small>Clientes cadastrados</small>
                 </div>
             </div>
@@ -153,7 +147,7 @@
 
                 <div>
                     <p>Pets cadastrados</p>
-                    <h2>196</h2>
+                    <h2>7</h2>
                     <small>Animais registrados</small>
                 </div>
             </div>
@@ -165,7 +159,7 @@
 
                 <div>
                     <p>Consultas hoje</p>
-                    <h2>12</h2>
+                    <h2>4</h2>
                     <small>Agendamentos do dia</small>
                 </div>
             </div>
@@ -177,7 +171,7 @@
 
                 <div>
                     <p>Pedidos pendentes</p>
-                    <h2>08</h2>
+                    <h2>2</h2>
                     <small>Aguardando processamento</small>
                 </div>
             </div>
@@ -190,15 +184,15 @@
 
                 <div class="panel-header">
                     <div>
-                        <h3>Consultas recentes</h3>
-                        <p>Últimos agendamentos realizados</p>
+                        <h3>Consultas de hoje</h3>
+                        <p>Agenda do dia por horário</p>
                     </div>
 
-                    <a href="consultas.php">Ver todas</a>
+                    <a href="consultas.html">Ver todas</a>
                 </div>
 
                 <div class="table-container">
-                    <table>
+                    <table class="tabela-cartoes">
                         <thead>
                             <tr>
                                 <th>Pet</th>
@@ -214,9 +208,9 @@
                                     <strong>Thor</strong>
                                     <small>Maria Silva</small>
                                 </td>
-                                <td>Consulta geral</td>
-                                <td>09:00</td>
-                                <td><span class="status confirmed">Confirmada</span></td>
+                                <td data-rotulo="Serviço">Consulta veterinária</td>
+                                <td data-rotulo="Horário" class="col-data">09:00</td>
+                                <td data-rotulo="Status"><span class="status confirmada">Confirmada</span></td>
                             </tr>
 
                             <tr>
@@ -224,9 +218,9 @@
                                     <strong>Luna</strong>
                                     <small>João Santos</small>
                                 </td>
-                                <td>Vacinação</td>
-                                <td>10:30</td>
-                                <td><span class="status pending">Pendente</span></td>
+                                <td data-rotulo="Serviço">Vacinação</td>
+                                <td data-rotulo="Horário" class="col-data">10:30</td>
+                                <td data-rotulo="Status"><span class="status pendente">Pendente</span></td>
                             </tr>
 
                             <tr>
@@ -234,9 +228,9 @@
                                     <strong>Mel</strong>
                                     <small>Ana Costa</small>
                                 </td>
-                                <td>Banho e tosa</td>
-                                <td>13:00</td>
-                                <td><span class="status confirmed">Confirmada</span></td>
+                                <td data-rotulo="Serviço">Banho e tosa</td>
+                                <td data-rotulo="Horário" class="col-data">13:00</td>
+                                <td data-rotulo="Status"><span class="status confirmada">Confirmada</span></td>
                             </tr>
 
                             <tr>
@@ -244,9 +238,9 @@
                                     <strong>Bob</strong>
                                     <small>Pedro Lima</small>
                                 </td>
-                                <td>Retorno</td>
-                                <td>15:00</td>
-                                <td><span class="status cancelled">Cancelada</span></td>
+                                <td data-rotulo="Serviço">Retorno</td>
+                                <td data-rotulo="Horário" class="col-data">15:00</td>
+                                <td data-rotulo="Status"><span class="status cancelada">Cancelada</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -263,27 +257,27 @@
                     </div>
                 </div>
 
-                <a href="clientes.php" class="action-link">
+                <a href="clientes.html#novo" class="action-link">
                     <i class="fa-solid fa-user-plus"></i>
                     <span>Cadastrar cliente</span>
                     <i class="fa-solid fa-chevron-right"></i>
                 </a>
 
-                <a href="animais.php" class="action-link">
+                <a href="animais.html#novo" class="action-link">
                     <i class="fa-solid fa-paw"></i>
                     <span>Cadastrar animal</span>
                     <i class="fa-solid fa-chevron-right"></i>
                 </a>
 
-                <a href="consultas.php" class="action-link">
+                <a href="consultas.html#novo" class="action-link">
                     <i class="fa-solid fa-calendar-plus"></i>
-                    <span>Gerenciar consultas</span>
+                    <span>Marcar consulta</span>
                     <i class="fa-solid fa-chevron-right"></i>
                 </a>
 
-                <a href="produtos.php" class="action-link">
+                <a href="produtos.html#novo" class="action-link">
                     <i class="fa-solid fa-box-open"></i>
-                    <span>Adicionar produto</span>
+                    <span>Cadastrar produto</span>
                     <i class="fa-solid fa-chevron-right"></i>
                 </a>
 
@@ -299,7 +293,7 @@
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <script src="../assets/js/admin/dashboard.js"></script>
+    <script src="../assets/js/menu.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Animais | PetVida</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../assets/css/componentes.css">
+    <link rel="stylesheet" href="../assets/css/admin/dashboard.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-paw"></i>
+            <h2>Pet<span>Vida</span></h2>
+        </div>
+
+        <nav aria-label="Menu do painel">
+            <div class="menu-title">Clínica</div>
+
+            <a href="dashboard.html" class="menu-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="clientes.html" class="menu-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Clientes</span>
+            </a>
+
+            <a href="animais.html" class="menu-link active" aria-current="page">
+                <i class="fa-solid fa-dog"></i>
+                <span>Animais</span>
+            </a>
+
+            <a href="consultas.html" class="menu-link">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Consultas</span>
+            </a>
+
+            <a href="veterinarios.html" class="menu-link">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span>Veterinários</span>
+            </a>
+
+            <div class="menu-title">Loja</div>
+
+            <a href="produtos.html" class="menu-link">
+                <i class="fa-solid fa-box"></i>
+                <span>Produtos</span>
+            </a>
+
+            <a href="categorias.html" class="menu-link">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categorias</span>
+            </a>
+
+            <a href="pedidos.html" class="menu-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Pedidos</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../../index.html" class="menu-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Voltar ao site</span>
+            </a>
+
+            <a href="login.html" class="menu-link logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h1>Animais</h1>
+                    <p>Pacientes da clínica e seus tutores</p>
+                </div>
+            </div>
+
+            <div class="admin-info">
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <small>Gerenciador</small>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="panel">
+
+            <div class="toolbar">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" data-busca placeholder="Buscar por animal, raça ou tutor" aria-label="Buscar por animal, raça ou tutor">
+                </div>
+
+                <select class="filter-select" data-filtro="especie" aria-label="Filtrar por espécie">
+                    <option value="">Todas as espécies</option>
+                    <option value="Cachorro">Cachorro</option>
+                    <option value="Gato">Gato</option>
+                    <option value="Outro">Outro</option>
+                </select>
+
+                <button type="button" class="btn-primary" data-abrir="modal-animal" data-novo>
+                    <i class="fa-solid fa-plus"></i>
+                    Novo animal
+                </button>
+
+            </div>
+
+            <p class="list-count" data-contador data-singular="animal" data-plural="animais">7 animais</p>
+
+            <div class="table-container">
+                <table class="tabela-cartoes">
+                    <thead>
+                        <tr>
+                            <th>Animal</th>
+                            <th>Tutor</th>
+                            <th>Raça</th>
+                            <th>Sexo</th>
+                            <th>Nascimento</th>
+                            <th class="col-numero">Peso</th>
+                            <th class="col-acoes">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <!-- PHP: repita um <tr> destes para cada animal que vier do banco -->
+                    <tbody id="lista-animais">
+
+                        <tr data-registro data-id="1" data-nome="Thor" data-cliente_id="1" data-especie="Cachorro" data-raca="Golden Retriever" data-sexo="Macho" data-nascimento="2022-05-10" data-peso="32">
+                            <td>
+                                <strong data-campo="nome">Thor</strong>
+                                <small data-campo="especie">Cachorro</small>
+                            </td>
+                            <td data-rotulo="Tutor" data-campo="cliente_id">Maria Silva</td>
+                            <td data-rotulo="Raça" data-campo="raca">Golden Retriever</td>
+                            <td data-rotulo="Sexo" data-campo="sexo">Macho</td>
+                            <td data-rotulo="Nascimento" class="col-data" data-campo="nascimento">10/05/2022</td>
+                            <td data-rotulo="Peso" class="col-numero" data-campo="peso" data-formato="kg">32 kg</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-animal" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="2" data-nome="Luna" data-cliente_id="2" data-especie="Gato" data-raca="Siamês" data-sexo="Fêmea" data-nascimento="2023-02-15" data-peso="4">
+                            <td>
+                                <strong data-campo="nome">Luna</strong>
+                                <small data-campo="especie">Gato</small>
+                            </td>
+                            <td data-rotulo="Tutor" data-campo="cliente_id">João Santos</td>
+                            <td data-rotulo="Raça" data-campo="raca">Siamês</td>
+                            <td data-rotulo="Sexo" data-campo="sexo">Fêmea</td>
+                            <td data-rotulo="Nascimento" class="col-data" data-campo="nascimento">15/02/2023</td>
+                            <td data-rotulo="Peso" class="col-numero" data-campo="peso" data-formato="kg">4 kg</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-animal" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="3" data-nome="Mel" data-cliente_id="3" data-especie="Cachorro" data-raca="Poodle" data-sexo="Fêmea" data-nascimento="2020-08-03" data-peso="6.5">
+                            <td>
+                                <strong data-campo="nome">Mel</strong>
+                                <small data-campo="especie">Cachorro</small>
+                            </td>
+                            <td data-rotulo="Tutor" data-campo="cliente_id">Ana Costa</td>
+                            <td data-rotulo="Raça" data-campo="raca">Poodle</td>
+                            <td data-rotulo="Sexo" data-campo="sexo">Fêmea</td>
+                            <td data-rotulo="Nascimento" class="col-data" data-campo="nascimento">03/08/2020</td>
+                            <td data-rotulo="Peso" class="col-numero" data-campo="peso" data-formato="kg">6,5 kg</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-animal" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="4" data-nome="Bob" data-cliente_id="4" data-especie="Cachorro" data-raca="Sem raça definida" data-sexo="Macho" data-nascimento="2019-11-21" data-peso="14">
+                            <td>
+                                <strong data-campo="nome">Bob</strong>
+                                <small data-campo="especie">Cachorro</small>
+                            </td>
+                            <td data-rotulo="Tutor" data-campo="cliente_id">Pedro Lima</td>
+                            <td data-rotulo="Raça" data-campo="raca">Sem raça definida</td>
+                            <td data-rotulo="Sexo" data-campo="sexo">Macho</td>
+                            <td data-rotulo="Nascimento" class="col-data" data-campo="nascimento">21/11/2019</td>
+                            <td data-rotulo="Peso" class="col-numero" data-campo="peso" data-formato="kg">14 kg</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-animal" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="5" data-nome="Nina" data-cliente_id="5" data-especie="Gato" data-raca="Sem raça definida" data-sexo="Fêmea" data-nascimento="2024-01-09" data-peso="3.8">
+                            <td>
+                                <strong data-campo="nome">Nina</strong>
+                                <small data-campo="especie">Gato</small>
+                            </td>
+                            <td data-rotulo="Tutor" data-campo="cliente_id">Carla Nogueira</td>
+                            <td data-rotulo="Raça" data-campo="raca">Sem raça definida</td>
+                            <td data-rotulo="Sexo" data-campo="sexo">Fêmea</td>
+                            <td data-rotulo="Nascimento" class="col-data" data-campo="nascimento">09/01/2024</td>
+                            <td data-rotulo="Peso" class="col-numero" data-campo="peso" data-formato="kg">3,8 kg</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-animal" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="6" data-nome="Fred" data-cliente_id="1" data-especie="Outro" data-raca="Coelho Mini Lop" data-sexo="Macho" data-nascimento="2025-03-30" data-peso="1.6">
+                            <td>
+                                <strong data-campo="nome">Fred</strong>
+                                <small data-campo="especie">Outro</small>
+                            </td>
+                            <td data-rotulo="Tutor" data-campo="cliente_id">Maria Silva</td>
+                            <td data-rotulo="Raça" data-campo="raca">Coelho Mini Lop</td>
+                            <td data-rotulo="Sexo" data-campo="sexo">Macho</td>
+                            <td data-rotulo="Nascimento" class="col-data" data-campo="nascimento">30/03/2025</td>
+                            <td data-rotulo="Peso" class="col-numero" data-campo="peso" data-formato="kg">1,6 kg</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-animal" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="7" data-nome="Pipoca" data-cliente_id="6" data-especie="Cachorro" data-raca="Shih Tzu" data-sexo="Fêmea" data-nascimento="" data-peso="7.2">
+                            <td>
+                                <strong data-campo="nome">Pipoca</strong>
+                                <small data-campo="especie">Cachorro</small>
+                            </td>
+                            <td data-rotulo="Tutor" data-campo="cliente_id">Rafael Duarte</td>
+                            <td data-rotulo="Raça" data-campo="raca">Shih Tzu</td>
+                            <td data-rotulo="Sexo" data-campo="sexo">Fêmea</td>
+                            <td data-rotulo="Nascimento" class="col-data" data-campo="nascimento">Não informado</td>
+                            <td data-rotulo="Peso" class="col-numero" data-campo="peso" data-formato="kg">7,2 kg</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-animal" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="empty-state" data-vazio hidden>Nenhum animal encontrado. Tente outra busca ou cadastre um novo.</p>
+
+        </section>
+
+        <footer>
+            <p>© 2026 PetVida - Sistema de Gestão Pet Shop e Clínica Veterinária.</p>
+        </footer>
+
+    </main>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- CADASTRAR E EDITAR (id vazio = novo, id preenchido = edição) -->
+    <dialog class="modal" id="modal-animal" aria-labelledby="titulo-animal"
+        data-titulo-novo="Novo animal" data-titulo-editar="Editar animal">
+        <div class="modal-body">
+
+            <div class="modal-header">
+                <h2 id="titulo-animal" data-titulo>Novo animal</h2>
+
+                <button type="button" class="btn-icon" data-fechar aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form action="animais_salvar.php" method="post"
+                data-demo="salvar" data-demo-lista="lista-animais" data-demo-aviso="Animal salvo.">
+
+                <input type="hidden" name="id">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="animal-nome">Nome do animal</label>
+                        <input type="text" id="animal-nome" name="nome" placeholder="Ex: Thor" required autofocus>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="animal-cliente">Tutor</label>
+                        <!-- PHP: repita um <option> para cada cliente -->
+                        <select id="animal-cliente" name="cliente_id" required>
+                            <option value="">Selecione</option>
+                            <option value="1">Maria Silva</option>
+                            <option value="2">João Santos</option>
+                            <option value="3">Ana Costa</option>
+                            <option value="4">Pedro Lima</option>
+                            <option value="5">Carla Nogueira</option>
+                            <option value="6">Rafael Duarte</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="animal-especie">Espécie</label>
+                        <select id="animal-especie" name="especie" required>
+                            <option value="">Selecione</option>
+                            <option value="Cachorro">Cachorro</option>
+                            <option value="Gato">Gato</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="animal-raca">Raça <small>(opcional)</small></label>
+                        <input type="text" id="animal-raca" name="raca" placeholder="Ex: Labrador">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="animal-sexo">Sexo</label>
+                        <select id="animal-sexo" name="sexo" required>
+                            <option value="">Selecione</option>
+                            <option value="Macho">Macho</option>
+                            <option value="Fêmea">Fêmea</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="animal-nascimento">Data de nascimento <small>(opcional)</small></label>
+                        <input type="date" id="animal-nascimento" name="nascimento">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="animal-peso">Peso em kg <small>(opcional)</small></label>
+                        <input type="number" id="animal-peso" name="peso" placeholder="Ex: 8.5" step="0.1" min="0">
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" data-fechar>Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar animal</button>
+                </div>
+
+            </form>
+
+        </div>
+    </dialog>
+
+
+    <!-- EXCLUIR -->
+    <dialog class="modal" id="modal-excluir" aria-labelledby="titulo-excluir">
+        <div class="modal-body">
+
+            <div class="modal-header">
+                <h2 id="titulo-excluir">Excluir animal</h2>
+            </div>
+
+            <p class="modal-text">O cadastro de <strong data-nome-registro></strong> será apagado. Não dá para desfazer.</p>
+
+            <form action="animais_excluir.php" method="post" class="modal-actions"
+                data-demo="excluir" data-demo-lista="lista-animais" data-demo-aviso="Animal excluído.">
+
+                <input type="hidden" name="id">
+
+                <button type="button" class="btn-cancel" data-fechar>Cancelar</button>
+                <button type="submit" class="btn-danger">Excluir animal</button>
+
+            </form>
+
+        </div>
+    </dialog>
+
+
+    <!-- PHP: escreva aqui dentro a mensagem de sucesso ou de erro. Vazio, não aparece -->
+    <div class="aviso" id="aviso" role="status"></div>
+
+    <script src="../assets/js/menu.js"></script>
+    <script src="../assets/js/crud.js"></script>
+
+    <!-- Modo demonstração: apague esta linha quando o PHP desta página estiver pronto -->
+    <script src="../assets/js/demo.js"></script>
+
+</body>
+</html>

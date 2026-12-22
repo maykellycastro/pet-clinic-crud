@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Veterinários | PetVida</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../assets/css/componentes.css">
+    <link rel="stylesheet" href="../assets/css/admin/dashboard.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-paw"></i>
+            <h2>Pet<span>Vida</span></h2>
+        </div>
+
+        <nav aria-label="Menu do painel">
+            <div class="menu-title">Clínica</div>
+
+            <a href="dashboard.html" class="menu-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="clientes.html" class="menu-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Clientes</span>
+            </a>
+
+            <a href="animais.html" class="menu-link">
+                <i class="fa-solid fa-dog"></i>
+                <span>Animais</span>
+            </a>
+
+            <a href="consultas.html" class="menu-link">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Consultas</span>
+            </a>
+
+            <a href="veterinarios.html" class="menu-link active" aria-current="page">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span>Veterinários</span>
+            </a>
+
+            <div class="menu-title">Loja</div>
+
+            <a href="produtos.html" class="menu-link">
+                <i class="fa-solid fa-box"></i>
+                <span>Produtos</span>
+            </a>
+
+            <a href="categorias.html" class="menu-link">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categorias</span>
+            </a>
+
+            <a href="pedidos.html" class="menu-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Pedidos</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../../index.html" class="menu-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Voltar ao site</span>
+            </a>
+
+            <a href="login.html" class="menu-link logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h1>Veterinários</h1>
+                    <p>Equipe que atende na clínica</p>
+                </div>
+            </div>
+
+            <div class="admin-info">
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <small>Gerenciador</small>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="panel">
+
+            <div class="toolbar">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" data-busca placeholder="Buscar por nome, CRMV ou especialidade" aria-label="Buscar por nome, CRMV ou especialidade">
+                </div>
+
+                <select class="filter-select" data-filtro="status" aria-label="Filtrar por status">
+                    <option value="">Todos os status</option>
+                    <option value="Ativo">Ativo</option>
+                    <option value="Inativo">Inativo</option>
+                </select>
+
+                <button type="button" class="btn-primary" data-abrir="modal-veterinario" data-novo>
+                    <i class="fa-solid fa-plus"></i>
+                    Novo veterinário
+                </button>
+
+            </div>
+
+            <p class="list-count" data-contador data-singular="veterinário" data-plural="veterinários">3 veterinários</p>
+
+            <div class="table-container">
+                <table class="tabela-cartoes">
+                    <thead>
+                        <tr>
+                            <th>Veterinário</th>
+                            <th>CRMV</th>
+                            <th>Especialidade</th>
+                            <th>Telefone</th>
+                            <th>Status</th>
+                            <th class="col-acoes">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <!-- PHP: repita um <tr> destes para cada veterinário que vier do banco -->
+                    <tbody id="lista-veterinarios">
+
+                        <tr data-registro data-id="1" data-nome="Dra. Helena Prado" data-crmv="CRMV-MS 1234" data-especialidade="Clínica geral" data-telefone="(67) 90000-0011" data-email="helena@petvida.com.br" data-status="Ativo">
+                            <td>
+                                <strong data-campo="nome">Dra. Helena Prado</strong>
+                                <small data-campo="email">helena@petvida.com.br</small>
+                            </td>
+                            <td data-rotulo="CRMV" class="col-data" data-campo="crmv">CRMV-MS 1234</td>
+                            <td data-rotulo="Especialidade" data-campo="especialidade">Clínica geral</td>
+                            <td data-rotulo="Telefone" class="col-data" data-campo="telefone">(67) 90000-0011</td>
+                            <td data-rotulo="Status"><span class="status ativo" data-campo="status">Ativo</span></td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-veterinario" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="2" data-nome="Dr. Marcos Teixeira" data-crmv="CRMV-MS 2345" data-especialidade="Cirurgia" data-telefone="(67) 90000-0012" data-email="marcos@petvida.com.br" data-status="Ativo">
+                            <td>
+                                <strong data-campo="nome">Dr. Marcos Teixeira</strong>
+                                <small data-campo="email">marcos@petvida.com.br</small>
+                            </td>
+                            <td data-rotulo="CRMV" class="col-data" data-campo="crmv">CRMV-MS 2345</td>
+                            <td data-rotulo="Especialidade" data-campo="especialidade">Cirurgia</td>
+                            <td data-rotulo="Telefone" class="col-data" data-campo="telefone">(67) 90000-0012</td>
+                            <td data-rotulo="Status"><span class="status ativo" data-campo="status">Ativo</span></td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-veterinario" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="3" data-nome="Dra. Beatriz Ramos" data-crmv="CRMV-MS 3456" data-especialidade="Dermatologia" data-telefone="(67) 90000-0013" data-email="beatriz@petvida.com.br" data-status="Inativo">
+                            <td>
+                                <strong data-campo="nome">Dra. Beatriz Ramos</strong>
+                                <small data-campo="email">beatriz@petvida.com.br</small>
+                            </td>
+                            <td data-rotulo="CRMV" class="col-data" data-campo="crmv">CRMV-MS 3456</td>
+                            <td data-rotulo="Especialidade" data-campo="especialidade">Dermatologia</td>
+                            <td data-rotulo="Telefone" class="col-data" data-campo="telefone">(67) 90000-0013</td>
+                            <td data-rotulo="Status"><span class="status inativo" data-campo="status">Inativo</span></td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-veterinario" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="empty-state" data-vazio hidden>Nenhum veterinário encontrado. Tente outra busca ou cadastre um novo.</p>
+
+        </section>
+
+        <footer>
+            <p>© 2026 PetVida - Sistema de Gestão Pet Shop e Clínica Veterinária.</p>
+        </footer>
+
+    </main>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- CADASTRAR E EDITAR (id vazio = novo, id preenchido = edição) -->
+    <dialog class="modal" id="modal-veterinario" aria-labelledby="titulo-veterinario"
+        data-titulo-novo="Novo veterinário" data-titulo-editar="Editar veterinário">
+        <div class="modal-body">
+
+            <div class="modal-header">
+                <h2 id="titulo-veterinario" data-titulo>Novo veterinário</h2>
+
+                <button type="button" class="btn-icon" data-fechar aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form action="veterinarios_salvar.php" method="post"
+                data-demo="salvar" data-demo-lista="lista-veterinarios" data-demo-aviso="Veterinário salvo.">
+
+                <input type="hidden" name="id">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="veterinario-nome">Nome completo</label>
+                        <input type="text" id="veterinario-nome" name="nome" required autofocus>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="veterinario-crmv">CRMV</label>
+                        <input type="text" id="veterinario-crmv" name="crmv" placeholder="CRMV-MS 0000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="veterinario-especialidade">Especialidade</label>
+                        <input type="text" id="veterinario-especialidade" name="especialidade" placeholder="Ex: Clínica geral" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="veterinario-email">E-mail</label>
+                        <input type="email" id="veterinario-email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="veterinario-telefone">Telefone</label>
+                        <input type="tel" id="veterinario-telefone" name="telefone" placeholder="(67) 99999-9999" maxlength="15" data-mascara="telefone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="veterinario-status">Status</label>
+                        <select id="veterinario-status" name="status" required>
+                            <option value="Ativo">Ativo</option>
+                            <option value="Inativo">Inativo</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" data-fechar>Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar veterinário</button>
+                </div>
+
+            </form>
+
+        </div>
+    </dialog>
+
+
+    <!-- EXCLUIR -->
+    <dialog class="modal" id="modal-excluir" aria-labelledby="titulo-excluir">
+        <div class="modal-body">
+
+            <div class="modal-header">
+                <h2 id="titulo-excluir">Excluir veterinário</h2>
+            </div>
+
+            <p class="modal-text">O cadastro de <strong data-nome-registro></strong> será apagado. Se a pessoa só parou de atender, prefira mudar o status para Inativo.</p>
+
+            <form action="veterinarios_excluir.php" method="post" class="modal-actions"
+                data-demo="excluir" data-demo-lista="lista-veterinarios" data-demo-aviso="Veterinário excluído.">
+
+                <input type="hidden" name="id">
+
+                <button type="button" class="btn-cancel" data-fechar>Cancelar</button>
+                <button type="submit" class="btn-danger">Excluir veterinário</button>
+
+            </form>
+
+        </div>
+    </dialog>
+
+
+    <!-- PHP: escreva aqui dentro a mensagem de sucesso ou de erro. Vazio, não aparece -->
+    <div class="aviso" id="aviso" role="status"></div>
+
+    <script src="../assets/js/menu.js"></script>
+    <script src="../assets/js/mascaras.js"></script>
+    <script src="../assets/js/crud.js"></script>
+
+    <!-- Modo demonstração: apague esta linha quando o PHP desta página estiver pronto -->
+    <script src="../assets/js/demo.js"></script>
+
+</body>
+</html>

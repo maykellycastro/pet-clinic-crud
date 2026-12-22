@@ -37,16 +37,20 @@
             </ul>
 
             <div class="nav-actions">
-                
+
                 <a href="#agendamento" class="btn-primary">
                     Agendar consulta
                 </a>
 
-                <a href="public/admin/login.html" class="cart-button" id="cartButton">
+                <button type="button" class="nav-icon" id="cartButton" aria-label="Abrir carrinho">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cartCount" hidden>0</span>
+                </button>
+
+                <a href="public/admin/login.html" class="nav-icon" aria-label="Entrar na minha conta">
                     <i class="fa-solid fa-user"></i>
                 </a>
-                    
-               
+
             </div>
 
         </nav>
@@ -96,9 +100,40 @@
 
             </div>
 
-            <!-- <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=1000" alt="Cachorro feliz">
-            </div> -->
+            <!-- Exemplo da carteirinha que o tutor acompanha na área do cliente -->
+            <div class="pet-id" role="img"
+                aria-label="Exemplo de carteirinha: Thor, Golden Retriever, com vacinas em dia e consulta marcada para 15 de janeiro">
+
+                <div class="pet-id-header">
+                    <i class="fa-solid fa-paw"></i>
+                    Carteirinha do pet
+                </div>
+
+                <div class="pet-id-profile">
+                    <div class="pet-id-photo">🐶</div>
+
+                    <div>
+                        <strong>Thor</strong>
+                        <span>Golden Retriever, 32 kg</span>
+                    </div>
+                </div>
+
+                <ul class="pet-id-list">
+                    <li>
+                        <span>V10</span>
+                        <span class="pet-id-stamp">Aplicada</span>
+                    </li>
+                    <li>
+                        <span>Antirrábica</span>
+                        <span class="pet-id-stamp">Aplicada</span>
+                    </li>
+                    <li>
+                        <span>Próxima consulta</span>
+                        <strong>15 jan, 09:00</strong>
+                    </li>
+                </ul>
+
+            </div>
 
         </div>
 
@@ -158,20 +193,22 @@
 
             <div class="product-filters">
 
-                <button class="filter-btn active" data-filter="todos">Todos</button>
-                <button class="filter-btn" data-filter="racao">Rações</button>
-                <button class="filter-btn" data-filter="acessorios">Acessórios</button>
-                <button class="filter-btn" data-filter="brinquedos">Brinquedos</button>
-                <button class="filter-btn" data-filter="higiene">Higiene</button>
+                <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+                <button type="button" class="filter-btn" data-filter="racao">Rações</button>
+                <button type="button" class="filter-btn" data-filter="acessorios">Acessórios</button>
+                <button type="button" class="filter-btn" data-filter="brinquedos">Brinquedos</button>
+                <button type="button" class="filter-btn" data-filter="higiene">Higiene</button>
 
             </div>
 
+            <!-- PHP: repita um <article> destes para cada produto que vier do banco -->
             <div class="product-grid">
 
                 <!-- PRODUTO 1 -->
                 <article class="product-card" data-category="racao">
 
                     <div class="product-image">
+                        <i class="fa-solid fa-bowl-food"></i>
                         <span class="product-tag">Mais vendido</span>
                         <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=600"
                             alt="Ração para cachorro">
@@ -184,7 +221,8 @@
 
                         <div class="product-bottom">
                             <strong>R$ 89,90</strong>
-                            <button class="add-cart" data-name="Ração Premium para Cães" data-price="89.90">
+                            <button type="button" class="add-cart" aria-label="Adicionar Ração Premium para Cães ao carrinho"
+                                data-id="1" data-name="Ração Premium para Cães" data-price="89.90">
                                 <i class="fa-solid fa-plus"></i>
                             </button>
                         </div>
@@ -197,6 +235,7 @@
                 <article class="product-card" data-category="acessorios">
 
                     <div class="product-image">
+                        <i class="fa-solid fa-dog"></i>
                         <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600"
                             alt="Acessório para cachorro">
                     </div>
@@ -208,7 +247,8 @@
 
                         <div class="product-bottom">
                             <strong>R$ 39,90</strong>
-                            <button class="add-cart" data-name="Coleira Ajustável" data-price="39.90">
+                            <button type="button" class="add-cart" aria-label="Adicionar Coleira Ajustável ao carrinho"
+                                data-id="2" data-name="Coleira Ajustável" data-price="39.90">
                                 <i class="fa-solid fa-plus"></i>
                             </button>
                         </div>
@@ -221,6 +261,7 @@
                 <article class="product-card" data-category="brinquedos">
 
                     <div class="product-image">
+                        <i class="fa-solid fa-baseball"></i>
                         <img src="https://images.unsplash.com/photo-1535294435445-d7249524ef2e?w=600"
                             alt="Brinquedo para cachorro">
                     </div>
@@ -232,7 +273,8 @@
 
                         <div class="product-bottom">
                             <strong>R$ 29,90</strong>
-                            <button class="add-cart" data-name="Brinquedo Interativo" data-price="29.90">
+                            <button type="button" class="add-cart" aria-label="Adicionar Brinquedo Interativo ao carrinho"
+                                data-id="3" data-name="Brinquedo Interativo" data-price="29.90">
                                 <i class="fa-solid fa-plus"></i>
                             </button>
                         </div>
@@ -245,6 +287,7 @@
                 <article class="product-card" data-category="higiene">
 
                     <div class="product-image">
+                        <i class="fa-solid fa-pump-soap"></i>
                         <img src="https://images.unsplash.com/photo-1601758123927-196a8f7e4b6c?w=600"
                             alt="Produtos de higiene pet">
                     </div>
@@ -256,7 +299,8 @@
 
                         <div class="product-bottom">
                             <strong>R$ 49,90</strong>
-                            <button class="add-cart" data-name="Kit de Higiene Pet" data-price="49.90">
+                            <button type="button" class="add-cart" aria-label="Adicionar Kit de Higiene Pet ao carrinho"
+                                data-id="4" data-name="Kit de Higiene Pet" data-price="49.90">
                                 <i class="fa-solid fa-plus"></i>
                             </button>
                         </div>
@@ -287,10 +331,10 @@
 
                 <p>
                     Agende consultas, exames e vacinas sem sair de casa.
-                    Escolha o atendimento e solicite seu horário.
+                    Entre na sua conta, escolha o atendimento e solicite seu horário.
                 </p>
 
-                <a href="#bookingForm" class="btn-white">
+                <a href="public/admin/login.html" class="btn-white">
                     Agendar atendimento
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
@@ -321,101 +365,33 @@
                 <div class="service-icon">🩺</div>
                 <h3>Consultas</h3>
                 <p>Atendimento veterinário e acompanhamento da saúde.</p>
-                <a href="#bookingForm">Agendar agora →</a>
+                <a href="public/admin/login.html">Agendar agora →</a>
             </div>
 
             <div class="service-card">
                 <div class="service-icon">🔬</div>
                 <h3>Exames</h3>
                 <p>Solicitação e acompanhamento de exames veterinários.</p>
-                <a href="#bookingForm">Agendar agora →</a>
+                <a href="public/admin/login.html">Agendar agora →</a>
             </div>
 
             <div class="service-card">
                 <div class="service-icon">💉</div>
                 <h3>Vacinação</h3>
                 <p>Prevenção e proteção para seu melhor amigo.</p>
-                <a href="#bookingForm">Agendar agora →</a>
+                <a href="public/admin/login.html">Agendar agora →</a>
             </div>
 
             <div class="service-card">
                 <div class="service-icon">✂️</div>
                 <h3>Banho e tosa</h3>
                 <p>Higiene, beleza e muito carinho para seu animal.</p>
-                <a href="#bookingForm">Agendar agora →</a>
+                <a href="public/admin/login.html">Agendar agora →</a>
             </div>
 
         </div>
 
     </section>
-
-
-    <!-- FORMULÁRIO -->
-    <!-- <section class="booking container">
-
-        <div class="section-title">
-            <span class="tag">AGENDAMENTO ONLINE</span>
-            <h2>Marque um atendimento</h2>
-            <p>Preencha as informações para solicitar seu agendamento.</p>
-        </div>
-
-        <form id="bookingForm">
-
-            <div class="form-grid">
-
-                <div class="form-group">
-                    <label for="tutor">Nome do tutor</label>
-                    <input type="text" id="tutor" placeholder="Seu nome completo" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="pet">Nome do animal</label>
-                    <input type="text" id="pet" placeholder="Nome do seu pet" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="animal">Tipo de animal</label>
-                    <select id="animal" required>
-                        <option value="">Selecione</option>
-                        <option value="Cachorro">Cachorro</option>
-                        <option value="Gato">Gato</option>
-                        <option value="Outro">Outro</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="service">Tipo de atendimento</label>
-                    <select id="service" required>
-                        <option value="">Selecione</option>
-                        <option value="Consulta veterinária">Consulta veterinária</option>
-                        <option value="Exame">Exame</option>
-                        <option value="Vacinação">Vacinação</option>
-                        <option value="Banho e tosa">Banho e tosa</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="date">Data desejada</label>
-                    <input type="date" id="date" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="phone">Telefone</label>
-                    <input type="tel" id="phone" placeholder="(67) 99999-9999" required>
-                </div>
-
-            </div>
-
-            <button type="submit" class="btn-primary">
-                Solicitar agendamento
-                <i class="fa-solid fa-calendar-check"></i>
-            </button>
-
-            <p id="formMessage"></p>
-
-        </form>
-
-    </section> -->
 
 
     <!-- SOBRE -->
@@ -469,6 +445,7 @@
                 <a href="#produtos">Produtos</a>
                 <a href="#servicos">Serviços</a>
                 <a href="#agendamento">Consultas</a>
+                <a href="public/termos.html">Termos e privacidade</a>
             </div>
 
             <div>
@@ -481,28 +458,26 @@
         </div>
 
         <div class="copyright">
-            © 2026 PetVida. Todos os direitos reservados.
+            © 2026 PetVida. Projeto de demonstração.
         </div>
 
     </footer>
 
 
     <!-- MODAL DO CARRINHO -->
-    <div class="cart-overlay" id="cartOverlay">
+    <dialog class="cart-modal" id="cartModal" aria-labelledby="cartTitle">
 
-        <div class="cart-modal">
+        <div class="cart-content">
 
             <div class="cart-header">
-                <h2>Meu carrinho</h2>
+                <h2 id="cartTitle">Meu carrinho</h2>
 
-                <button id="closeCart" aria-label="Fechar carrinho">
+                <button type="button" id="closeCart" aria-label="Fechar carrinho">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <div id="cartItems" class="cart-items">
-                <p class="empty-cart">Seu carrinho está vazio.</p>
-            </div>
+            <div id="cartItems" class="cart-items"></div>
 
             <div class="cart-footer">
                 <div class="cart-total">
@@ -510,17 +485,44 @@
                     <strong id="cartTotal">R$ 0,00</strong>
                 </div>
 
-                <button class="btn-primary" id="checkoutButton">
-                    Finalizar pedido
-                </button>
+                <!-- PHP: chegam só o id e a quantidade de cada produto.
+                     Busque o preço no banco: o que vem do navegador pode ser alterado. -->
+                <form action="public/cliente/pedido_salvar.php" method="post" data-demo="pedido">
+                    <input type="hidden" name="itens" id="cartData">
+
+                    <button type="submit" class="btn-primary" id="checkoutButton">
+                        Finalizar pedido
+                    </button>
+                </form>
             </div>
 
         </div>
 
-    </div>
+    </dialog>
+
+    <template id="cartItemTemplate">
+        <div class="cart-item">
+            <div>
+                <h4></h4>
+                <p></p>
+            </div>
+
+            <div class="cart-item-actions">
+                <button type="button" data-acao="diminuir" aria-label="Diminuir quantidade">-</button>
+                <span></span>
+                <button type="button" data-acao="aumentar" aria-label="Aumentar quantidade">+</button>
+                <button type="button" data-acao="remover" class="remove-item" aria-label="Remover produto">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
+        </div>
+    </template>
 
 
     <script src="public/assets/js/script.js"></script>
+
+    <!-- Modo demonstração: apague esta linha quando o PHP desta página estiver pronto -->
+    <script src="public/assets/js/demo.js"></script>
 
 </body>
 
