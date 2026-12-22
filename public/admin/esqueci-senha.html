@@ -46,7 +46,8 @@
                 </p>
             </div>
 
-            <form id="recoveryForm">
+            <form action="esqueci_senha_enviar.php" method="post"
+                data-demo="mensagem" data-demo-aviso="Se este e-mail estiver cadastrado, você receberá um link para criar uma nova senha.">
 
                 <div class="form-group">
                     <label for="email">E-mail cadastrado</label>
@@ -59,6 +60,7 @@
                             id="email"
                             name="email"
                             placeholder="Digite seu e-mail"
+                            autocomplete="email"
                             required
                         >
                     </div>
@@ -69,7 +71,8 @@
                     <i class="fa-solid fa-paper-plane"></i>
                 </button>
 
-                <div id="message" class="message"></div>
+                <!-- PHP: escreva aqui a mensagem, com a classe "error" ou "success" -->
+                <p class="form-message" role="status"></p>
 
             </form>
 
@@ -86,7 +89,8 @@
 
     </main>
 
-    <script src="../assets/js/admin/esqueci-senha.js"></script>
+    <!-- Modo demonstração: apague esta linha quando o PHP desta página estiver pronto -->
+    <script src="../assets/js/demo.js"></script>
 
 </body>
 </html>

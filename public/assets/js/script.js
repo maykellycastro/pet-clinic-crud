@@ -1,16 +1,3 @@
-
-/* =================================
-   CONFIGURAÇÕES
-================================= */
-
-const moeda = new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL"
-});
-
-let carrinho = [];
-
-
 /* =================================
    FILTRO DE PRODUTOS
 ================================= */
@@ -18,421 +5,176 @@ let carrinho = [];
 const filterButtons = document.querySelectorAll(".filter-btn");
 const products = document.querySelectorAll(".product-card");
 
+function filtrarProdutos(categoria) {
+
+    filterButtons.forEach(button => {
+        button.classList.toggle("active", button.dataset.filter === categoria);
+    });
+
+    products.forEach(product => {
+        product.hidden =
+            categoria !== "todos" && product.dataset.category !== categoria;
+    });
+
+}
+
 filterButtons.forEach(button => {
+    button.addEventListener("click", () => filtrarProdutos(button.dataset.filter));
+});
+
+// Os cartões "O que seu pet precisa?" já abrem a loja filtrada
+document.querySelectorAll(".category-card").forEach(card => {
+    card.addEventListener("click", () => filtrarProdutos(card.dataset.category));
+});
+
+
+/* =================================
+   FOTO QUE NÃO CARREGOU
+   Tira a imagem quebrada e deixa o ícone que está atrás dela.
+================================= */
+
+document.querySelectorAll(".product-image img").forEach(img => {
+
+    const falhou = img.complete && img.naturalWidth === 0;
+
+    if (falhou) img.remove();
+
+    img.addEventListener("error", () => img.remove());
+
+});
+
+
+/* =================================
+   CARRINHO
+   Fica guardado no navegador (localStorage) até o pedido ser enviado.
+================================= */
+
+const moeda = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+});
+
+const cartModal = document.getElementById("cartModal");
+const cartItems = document.getElementById("cartItems");
+const cartCount = document.getElementById("cartCount");
+const cartTotal = document.getElementById("cartTotal");
+const cartData = document.getElementById("cartData");
+const checkoutButton = document.getElementById("checkoutButton");
+const cartItemTemplate = document.getElementById("cartItemTemplate");
+
+let carrinho = JSON.parse(localStorage.getItem("petvida-carrinho")) ?? [];
+
+function atualizarCarrinho(mensagemVazio = "Seu carrinho está vazio.") {
+
+    localStorage.setItem("petvida-carrinho", JSON.stringify(carrinho));
+
+    cartItems.replaceChildren(...carrinho.map(produto => {
+
+        const item = cartItemTemplate.content.cloneNode(true);
+
+        item.firstElementChild.dataset.id = produto.id;
+        item.querySelector("h4").textContent = produto.nome;
+        item.querySelector("p").textContent = moeda.format(produto.preco);
+        item.querySelector("span").textContent = produto.quantidade;
+
+        return item;
+
+    }));
+
+    if (carrinho.length === 0) {
+
+        const vazio = document.createElement("p");
+
+        vazio.className = "empty-cart";
+        vazio.textContent = mensagemVazio;
+        cartItems.append(vazio);
+
+    }
+
+    const quantidadeTotal = carrinho.reduce((soma, produto) => soma + produto.quantidade, 0);
+    const total = carrinho.reduce((soma, produto) => soma + produto.preco * produto.quantidade, 0);
+
+    cartCount.textContent = quantidadeTotal;
+    cartCount.hidden = quantidadeTotal === 0;
+    cartTotal.textContent = moeda.format(total);
+    checkoutButton.disabled = carrinho.length === 0;
+
+    // O que vai para o servidor: só o id e a quantidade
+    cartData.value = JSON.stringify(
+        carrinho.map(({ id, quantidade }) => ({ id, quantidade }))
+    );
+
+}
+
+function esvaziarCarrinho(mensagem) {
+    carrinho = [];
+    atualizarCarrinho(mensagem);
+}
+
+
+// Abrir e fechar (a tecla ESC já funciona sozinha no <dialog>)
+document.getElementById("cartButton").addEventListener("click", () => {
+    cartModal.showModal();
+});
+
+document.getElementById("closeCart").addEventListener("click", () => {
+    cartModal.close();
+});
+
+cartModal.addEventListener("mousedown", event => {
+    if (event.target === cartModal) cartModal.close();
+});
+
+
+// Adicionar produtos
+document.querySelectorAll(".add-cart").forEach(button => {
 
     button.addEventListener("click", () => {
 
-        // Remove a classe active dos outros botões 
-        filterButtons.forEach(btn => {
-            btn.classList.remove("active");
-        });
+        const { id, name, price } = button.dataset;
+        const produtoExistente = carrinho.find(produto => produto.id === id);
 
-        button.classList.add("active");
+        if (produtoExistente) {
+            produtoExistente.quantidade++;
+        } else {
+            carrinho.push({ id, nome: name, preco: Number(price), quantidade: 1 });
+        }
 
-        const categoria = button.dataset.filter;
+        atualizarCarrinho();
 
-        products.forEach(product => {
+        // Pequeno feedback visual
+        const icone = button.querySelector("i");
 
-            const categoriaProduto = product.dataset.category;
+        icone.className = "fa-solid fa-check";
 
-            if (categoria === "todos" || categoria === categoriaProduto) {
-                product.style.display = "block";
-            } else {
-                product.style.display = "none";
-            }
-
-        });
-
-    });
-
-});
-
-
-/* =================================
-   FILTRO PELAS CATEGORIAS DO INÍCIO
-================================= */
-
-const categoryCards = document.querySelectorAll(".category-card");
-
-categoryCards.forEach(card => {
-
-    card.addEventListener("click", () => {
-
-        const categoria = card.dataset.category;
-
-        filterButtons.forEach(button => {
-
-            button.classList.toggle(
-                "active",
-                button.dataset.filter === categoria
-            );
-
-        });
-
-        products.forEach(product => {
-
-            product.style.display =
-                product.dataset.category === categoria
-                    ? "block"
-                    : "none";
-
-        });
+        setTimeout(() => {
+            icone.className = "fa-solid fa-plus";
+        }, 700);
 
     });
 
 });
 
 
-/* =================================
-   ELEMENTOS DO CARRINHO
-================================= */
+// Alterar quantidade e remover
+cartItems.addEventListener("click", event => {
 
-// const cartButton = document.getElementById("cartButton");
-// const cartOverlay = document.getElementById("cartOverlay");
-// const closeCart = document.getElementById("closeCart");
+    const button = event.target.closest("button");
 
-// const cartItems = document.getElementById("cartItems");
-// const cartCount = document.getElementById("cartCount");
-// const cartTotal = document.getElementById("cartTotal");
+    if (!button) return;
 
-// const checkoutButton = document.getElementById("checkoutButton");
+    const { id } = button.closest(".cart-item").dataset;
+    const produto = carrinho.find(item => item.id === id);
 
+    if (button.dataset.acao === "aumentar") produto.quantidade++;
+    if (button.dataset.acao === "diminuir") produto.quantidade--;
+    if (button.dataset.acao === "remover") produto.quantidade = 0;
 
-/* =================================
-   ABRIR E FECHAR CARRINHO
-================================= */
+    carrinho = carrinho.filter(item => item.quantidade > 0);
 
-// cartButton.addEventListener("click", () => {
-//     cartOverlay.classList.add("active");
-// });
-
-// closeCart.addEventListener("click", () => {
-//     cartOverlay.classList.remove("active");
-// });
-
-// cartOverlay.addEventListener("click", event => {
-
-//     if (event.target === cartOverlay) {
-//         cartOverlay.classList.remove("active");
-//     }
-
-// });
-
-// Fecha com a tecla ESC
-// document.addEventListener("keydown", event => {
-
-//     if (event.key === "Escape") {
-//         cartOverlay.classList.remove("active");
-//     }
-
-// });
-
-
-/* =================================
-   ADICIONAR PRODUTOS
-================================= */
-
-// const addButtons = document.querySelectorAll(".add-cart");
-
-// addButtons.forEach(button => {
-
-//     button.addEventListener("click", () => {
-
-//         const nome = button.dataset.name;
-//         const preco = Number(button.dataset.price);
-
-//         const produtoExistente = carrinho.find(item => {
-//             return item.nome === nome;
-//         });
-
-//         if (produtoExistente) {
-
-//             produtoExistente.quantidade++;
-
-//         } else {
-
-//             carrinho.push({
-//                 nome: nome,
-//                 preco: preco,
-//                 quantidade: 1
-//             });
-
-//         }
-
-//         atualizarCarrinho();
-
-//         // Pequeno feedback visual
-//         const textoOriginal = button.innerHTML;
-
-//         button.innerHTML = '<i class="fa-solid fa-check"></i>';
-
-//         setTimeout(() => {
-//             button.innerHTML = textoOriginal;
-//         }, 700);
-
-//     });
-
-// });
-
-
-/* =================================
-   ATUALIZAR CARRINHO
-================================= */
-
-// function atualizarCarrinho() {
-
-//     cartItems.innerHTML = "";
-
-//     let total = 0;
-//     let quantidadeTotal = 0;
-
-//     if (carrinho.length === 0) {
-
-//         cartItems.innerHTML = `
-//             <p class="empty-cart">
-//                 Seu carrinho está vazio.
-//             </p>
-//         `;
-
-//     }
-
-//     carrinho.forEach((produto, index) => {
-
-//         const subtotal = produto.preco * produto.quantidade;
-
-//         total += subtotal;
-//         quantidadeTotal += produto.quantidade;
-
-//         const item = document.createElement("div");
-
-//         item.classList.add("cart-item");
-
-//         item.innerHTML = `
-
-//             <div>
-//                 <h4>${produto.nome}</h4>
-
-//                 <p>${moeda.format(produto.preco)}</p>
-//             </div>
-
-//             <div class="cart-item-actions">
-
-//                 <button
-//                     class="decrease-item"
-//                     data-index="${index}"
-//                     aria-label="Diminuir quantidade"
-//                 >-</button>
-
-//                 <span>${produto.quantidade}</span>
-
-//                 <button
-//                     class="increase-item"
-//                     data-index="${index}"
-//                     aria-label="Aumentar quantidade"
-//                 >+</button>
-
-//                 <button
-//                     class="remove-item"
-//                     data-index="${index}"
-//                     aria-label="Remover produto"
-//                 >
-//                     <i class="fa-solid fa-trash"></i>
-//                 </button>
-
-//             </div>
-
-//         `;
-
-//         cartItems.appendChild(item);
-
-//     });
-
-//     cartCount.textContent = quantidadeTotal;
-
-//     cartTotal.textContent = moeda.format(total);
-
-// }
-
-
-/* =================================
-   ALTERAR QUANTIDADE E REMOVER
-================================= */
-
-// cartItems.addEventListener("click", event => {
-
-//     const index = Number(
-//         event.target.closest("button")?.dataset.index
-//     );
-
-//     if (!Number.isInteger(index) || !carrinho[index]) {
-//         return;
-//     }
-
-//     const button = event.target.closest("button");
-
-//     if (button.classList.contains("increase-item")) {
-
-//         carrinho[index].quantidade++;
-
-//     }
-
-//     else if (button.classList.contains("decrease-item")) {
-
-//         carrinho[index].quantidade--;
-
-//         if (carrinho[index].quantidade <= 0) {
-//             carrinho.splice(index, 1);
-//         }
-
-//     }
-
-//     else if (button.classList.contains("remove-item")) {
-
-//         carrinho.splice(index, 1);
-
-//     }
-
-//     atualizarCarrinho();
-
-// });
-
-
-/* =================================
-   FINALIZAR PEDIDO
-================================= */
-
-// checkoutButton.addEventListener("click", () => {
-
-//     if (carrinho.length === 0) {
-
-//         alert("Seu carrinho está vazio!");
-
-//         return;
-
-//     }
-
-//     const total = carrinho.reduce((soma, produto) => {
-
-//         return soma + produto.preco * produto.quantidade;
-
-//     }, 0);
-
-//     const resumo = carrinho.map(produto => {
-
-//         return `${produto.nome} - ${produto.quantidade} unidade(s)`;
-
-//     }).join("\n");
-
-//     alert(
-//         "PEDIDO SIMULADO COM SUCESSO!\n\n" +
-//         resumo +
-//         "\n\nTotal: " + moeda.format(total) +
-//         "\n\nEsta é uma demonstração. Nenhum pagamento foi realizado."
-//     );
-
-//     carrinho = [];
-
-//     atualizarCarrinho();
-
-//     cartOverlay.classList.remove("active");
-
-// });
-
-
-/* =================================
-   FORMULÁRIO DE AGENDAMENTO
-================================= */
-
-const bookingForm = document.getElementById("bookingForm");
-
-const formMessage = document.getElementById("formMessage");
-
-bookingForm.addEventListener("submit", event => {
-
-    event.preventDefault();
-
-    const tutor = document.getElementById("tutor").value.trim();
-    const pet = document.getElementById("pet").value.trim();
-
-    const animal = document.getElementById("animal").value;
-    const service = document.getElementById("service").value;
-
-    const date = document.getElementById("date").value;
-    const phone = document.getElementById("phone").value.trim();
-
-    // Validação dos campos
-    if (!tutor || !pet || !animal || !service || !date || !phone) {
-
-        formMessage.textContent =
-            "Preencha todos os campos!";
-
-        formMessage.style.color = "#d9534f";
-
-        return;
-
-    }
-
-    // Validação da data
-    const dataSelecionada = new Date(date + "T00:00:00");
-
-    const hoje = new Date();
-
-    hoje.setHours(0, 0, 0, 0);
-
-    if (dataSelecionada < hoje) {
-
-        formMessage.textContent =
-            "Escolha uma data válida para o atendimento.";
-
-        formMessage.style.color = "#d9534f";
-
-        return;
-
-    }
-
-    // Exibe os dados no console
-    console.log("Solicitação de agendamento:", {
-
-        tutor,
-        pet,
-        animal,
-        service,
-        date,
-        phone
-
-    });
-
-    formMessage.textContent =
-        `Solicitação recebida! Obrigado, ${tutor}. Entraremos em contato para confirmar o atendimento.`;
-
-    formMessage.style.color = "#269b70";
-
-    bookingForm.reset();
+    atualizarCarrinho();
 
 });
 
-
-/* =================================
-   DATA MÍNIMA
-================================= */
-
-const dateInput = document.getElementById("date");
-
-const hoje = new Date();
-
-const ano = hoje.getFullYear();
-
-const mes = String(hoje.getMonth() + 1).padStart(2, "0");
-
-const dia = String(hoje.getDate()).padStart(2, "0");
-
-dateInput.min = `${ano}-${mes}-${dia}`;
-
-
-/* =================================
-   INICIALIZAÇÃO
-================================= */
 
 atualizarCarrinho();
-
-console.log("PetVida carregada com sucesso!");

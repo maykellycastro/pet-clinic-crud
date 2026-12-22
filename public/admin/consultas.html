@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Consultas | PetVida</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../assets/css/componentes.css">
+    <link rel="stylesheet" href="../assets/css/admin/dashboard.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-paw"></i>
+            <h2>Pet<span>Vida</span></h2>
+        </div>
+
+        <nav aria-label="Menu do painel">
+            <div class="menu-title">Clínica</div>
+
+            <a href="dashboard.html" class="menu-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="clientes.html" class="menu-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Clientes</span>
+            </a>
+
+            <a href="animais.html" class="menu-link">
+                <i class="fa-solid fa-dog"></i>
+                <span>Animais</span>
+            </a>
+
+            <a href="consultas.html" class="menu-link active" aria-current="page">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Consultas</span>
+            </a>
+
+            <a href="veterinarios.html" class="menu-link">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span>Veterinários</span>
+            </a>
+
+            <div class="menu-title">Loja</div>
+
+            <a href="produtos.html" class="menu-link">
+                <i class="fa-solid fa-box"></i>
+                <span>Produtos</span>
+            </a>
+
+            <a href="categorias.html" class="menu-link">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categorias</span>
+            </a>
+
+            <a href="pedidos.html" class="menu-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Pedidos</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../../index.html" class="menu-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Voltar ao site</span>
+            </a>
+
+            <a href="login.html" class="menu-link logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h1>Consultas</h1>
+                    <p>Agenda de atendimentos da clínica</p>
+                </div>
+            </div>
+
+            <div class="admin-info">
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <small>Gerenciador</small>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="panel">
+
+            <div class="toolbar">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" data-busca placeholder="Buscar por animal, tutor ou serviço" aria-label="Buscar por animal, tutor ou serviço">
+                </div>
+
+                <select class="filter-select" data-filtro="status" aria-label="Filtrar por status">
+                    <option value="">Todos os status</option>
+                    <option value="Pendente">Pendente</option>
+                    <option value="Confirmada">Confirmada</option>
+                    <option value="Realizada">Realizada</option>
+                    <option value="Cancelada">Cancelada</option>
+                </select>
+
+                <button type="button" class="btn-primary" data-abrir="modal-consulta" data-novo>
+                    <i class="fa-solid fa-plus"></i>
+                    Nova consulta
+                </button>
+
+            </div>
+
+            <p class="list-count" data-contador data-singular="consulta" data-plural="consultas">6 consultas</p>
+
+            <div class="table-container">
+                <table class="tabela-cartoes">
+                    <thead>
+                        <tr>
+                            <th>Animal</th>
+                            <th>Serviço</th>
+                            <th>Veterinário</th>
+                            <th>Data</th>
+                            <th>Horário</th>
+                            <th>Status</th>
+                            <th class="col-acoes">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <!-- PHP: repita um <tr> destes para cada consulta que vier do banco -->
+                    <tbody id="lista-consultas">
+
+                        <tr data-registro data-id="1" data-animal_id="1" data-veterinario_id="1" data-servico="Consulta veterinária" data-data="2026-12-22" data-hora="09:00" data-status="Confirmada" data-observacoes="">
+                            <td>
+                                <strong data-campo="animal_id" data-opcao="nome">Thor</strong>
+                                <small data-campo="animal_id" data-opcao="tutor">Maria Silva</small>
+                            </td>
+                            <td data-rotulo="Serviço" data-campo="servico">Consulta veterinária</td>
+                            <td data-rotulo="Veterinário" data-campo="veterinario_id">Dra. Helena Prado</td>
+                            <td data-rotulo="Data" class="col-data" data-campo="data">22/12/2026</td>
+                            <td data-rotulo="Horário" class="col-data" data-campo="hora">09:00</td>
+                            <td data-rotulo="Status"><span class="status confirmada" data-campo="status">Confirmada</span></td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-consulta" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="2" data-animal_id="2" data-veterinario_id="1" data-servico="Vacinação" data-data="2026-12-22" data-hora="10:30" data-status="Pendente" data-observacoes="Trazer a carteirinha de vacinação.">
+                            <td>
+                                <strong data-campo="animal_id" data-opcao="nome">Luna</strong>
+                                <small data-campo="animal_id" data-opcao="tutor">João Santos</small>
+                            </td>
+                            <td data-rotulo="Serviço" data-campo="servico">Vacinação</td>
+                            <td data-rotulo="Veterinário" data-campo="veterinario_id">Dra. Helena Prado</td>
+                            <td data-rotulo="Data" class="col-data" data-campo="data">22/12/2026</td>
+                            <td data-rotulo="Horário" class="col-data" data-campo="hora">10:30</td>
+                            <td data-rotulo="Status"><span class="status pendente" data-campo="status">Pendente</span></td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-consulta" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="3" data-animal_id="3" data-veterinario_id="" data-servico="Banho e tosa" data-data="2026-12-22" data-hora="13:00" data-status="Confirmada" data-observacoes="">
+                            <td>
+                                <strong data-campo="animal_id" data-opcao="nome">Mel</strong>
+                                <small data-campo="animal_id" data-opcao="tutor">Ana Costa</small>
+                            </td>
+                            <td data-rotulo="Serviço" data-campo="servico">Banho e tosa</td>
+                            <td data-rotulo="Veterinário" data-campo="veterinario_id">Sem veterinário</td>
+                            <td data-rotulo="Data" class="col-data" data-campo="data">22/12/2026</td>
+                            <td data-rotulo="Horário" class="col-data" data-campo="hora">13:00</td>
+                            <td data-rotulo="Status"><span class="status confirmada" data-campo="status">Confirmada</span></td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-consulta" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="4" data-animal_id="4" data-veterinario_id="2" data-servico="Retorno" data-data="2026-12-22" data-hora="15:00" data-status="Cancelada" data-observacoes="">
+                            <td>
+                                <strong data-campo="animal_id" data-opcao="nome">Bob</strong>
+                                <small data-campo="animal_id" data-opcao="tutor">Pedro Lima</small>
+                            </td>
+                            <td data-rotulo="Serviço" data-campo="servico">Retorno</td>
+                            <td data-rotulo="Veterinário" data-campo="veterinario_id">Dr. Marcos Teixeira</td>
+                            <td data-rotulo="Data" class="col-data" data-campo="data">22/12/2026</td>
+                            <td data-rotulo="Horário" class="col-data" data-campo="hora">15:00</td>
+                            <td data-rotulo="Status"><span class="status cancelada" data-campo="status">Cancelada</span></td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-consulta" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="5" data-animal_id="5" data-veterinario_id="1" data-servico="Exame" data-data="2027-01-05" data-hora="08:30" data-status="Pendente" data-observacoes="Jejum de 8 horas.">
+                            <td>
+                                <strong data-campo="animal_id" data-opcao="nome">Nina</strong>
+                                <small data-campo="animal_id" data-opcao="tutor">Carla Nogueira</small>
+                            </td>
+                            <td data-rotulo="Serviço" data-campo="servico">Exame</td>
+                            <td data-rotulo="Veterinário" data-campo="veterinario_id">Dra. Helena Prado</td>
+                            <td data-rotulo="Data" class="col-data" data-campo="data">05/01/2027</td>
+                            <td data-rotulo="Horário" class="col-data" data-campo="hora">08:30</td>
+                            <td data-rotulo="Status"><span class="status pendente" data-campo="status">Pendente</span></td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-consulta" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="6" data-animal_id="7" data-veterinario_id="1" data-servico="Vacinação" data-data="2026-12-10" data-hora="16:00" data-status="Realizada" data-observacoes="">
+                            <td>
+                                <strong data-campo="animal_id" data-opcao="nome">Pipoca</strong>
+                                <small data-campo="animal_id" data-opcao="tutor">Rafael Duarte</small>
+                            </td>
+                            <td data-rotulo="Serviço" data-campo="servico">Vacinação</td>
+                            <td data-rotulo="Veterinário" data-campo="veterinario_id">Dra. Helena Prado</td>
+                            <td data-rotulo="Data" class="col-data" data-campo="data">10/12/2026</td>
+                            <td data-rotulo="Horário" class="col-data" data-campo="hora">16:00</td>
+                            <td data-rotulo="Status"><span class="status realizada" data-campo="status">Realizada</span></td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-consulta" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="empty-state" data-vazio hidden>Nenhuma consulta encontrada. Tente outra busca ou marque uma nova.</p>
+
+        </section>
+
+        <footer>
+            <p>© 2026 PetVida - Sistema de Gestão Pet Shop e Clínica Veterinária.</p>
+        </footer>
+
+    </main>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- CADASTRAR E EDITAR (id vazio = novo, id preenchido = edição) -->
+    <dialog class="modal" id="modal-consulta" aria-labelledby="titulo-consulta"
+        data-titulo-novo="Nova consulta" data-titulo-editar="Editar consulta">
+        <div class="modal-body">
+
+            <div class="modal-header">
+                <h2 id="titulo-consulta" data-titulo>Nova consulta</h2>
+
+                <button type="button" class="btn-icon" data-fechar aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form action="consultas_salvar.php" method="post"
+                data-demo="salvar" data-demo-lista="lista-consultas" data-demo-aviso="Consulta salva.">
+
+                <input type="hidden" name="id">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="consulta-animal">Animal</label>
+                        <!-- PHP: repita um <option> para cada animal -->
+                        <select id="consulta-animal" name="animal_id" required autofocus>
+                            <option value="">Selecione</option>
+                            <option value="1" data-nome="Thor" data-tutor="Maria Silva">Thor (Maria Silva)</option>
+                            <option value="2" data-nome="Luna" data-tutor="João Santos">Luna (João Santos)</option>
+                            <option value="3" data-nome="Mel" data-tutor="Ana Costa">Mel (Ana Costa)</option>
+                            <option value="4" data-nome="Bob" data-tutor="Pedro Lima">Bob (Pedro Lima)</option>
+                            <option value="5" data-nome="Nina" data-tutor="Carla Nogueira">Nina (Carla Nogueira)</option>
+                            <option value="6" data-nome="Fred" data-tutor="Maria Silva">Fred (Maria Silva)</option>
+                            <option value="7" data-nome="Pipoca" data-tutor="Rafael Duarte">Pipoca (Rafael Duarte)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="consulta-servico">Serviço</label>
+                        <select id="consulta-servico" name="servico" required>
+                            <option value="">Selecione</option>
+                            <option value="Consulta veterinária">Consulta veterinária</option>
+                            <option value="Exame">Exame</option>
+                            <option value="Vacinação">Vacinação</option>
+                            <option value="Retorno">Retorno</option>
+                            <option value="Banho e tosa">Banho e tosa</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="consulta-veterinario">Veterinário <small>(opcional)</small></label>
+                        <!-- PHP: repita um <option> para cada veterinário ativo -->
+                        <select id="consulta-veterinario" name="veterinario_id">
+                            <option value="">Sem veterinário</option>
+                            <option value="1">Dra. Helena Prado</option>
+                            <option value="2">Dr. Marcos Teixeira</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="consulta-data">Data</label>
+                        <input type="date" id="consulta-data" name="data" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="consulta-hora">Horário</label>
+                        <input type="time" id="consulta-hora" name="hora" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="consulta-status">Status</label>
+                        <select id="consulta-status" name="status" required>
+                            <option value="Pendente">Pendente</option>
+                            <option value="Confirmada">Confirmada</option>
+                            <option value="Realizada">Realizada</option>
+                            <option value="Cancelada">Cancelada</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="consulta-observacoes">Observações <small>(opcional)</small></label>
+                        <textarea id="consulta-observacoes" name="observacoes" rows="3"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" data-fechar>Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar consulta</button>
+                </div>
+
+            </form>
+
+        </div>
+    </dialog>
+
+
+    <!-- EXCLUIR -->
+    <dialog class="modal" id="modal-excluir" aria-labelledby="titulo-excluir">
+        <div class="modal-body">
+
+            <div class="modal-header">
+                <h2 id="titulo-excluir">Excluir consulta</h2>
+            </div>
+
+            <p class="modal-text">A consulta será apagada do histórico. Se o tutor só desmarcou, prefira mudar o status para Cancelada.</p>
+
+            <form action="consultas_excluir.php" method="post" class="modal-actions"
+                data-demo="excluir" data-demo-lista="lista-consultas" data-demo-aviso="Consulta excluída.">
+
+                <input type="hidden" name="id">
+
+                <button type="button" class="btn-cancel" data-fechar>Cancelar</button>
+                <button type="submit" class="btn-danger">Excluir consulta</button>
+
+            </form>
+
+        </div>
+    </dialog>
+
+
+    <!-- PHP: escreva aqui dentro a mensagem de sucesso ou de erro. Vazio, não aparece -->
+    <div class="aviso" id="aviso" role="status"></div>
+
+    <script src="../assets/js/menu.js"></script>
+    <script src="../assets/js/crud.js"></script>
+
+    <!-- Modo demonstração: apague esta linha quando o PHP desta página estiver pronto -->
+    <script src="../assets/js/demo.js"></script>
+
+</body>
+</html>

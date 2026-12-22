@@ -1,12 +1,12 @@
 :root {
-    --primary: #26934F;
-    --primary-dark: #176B39;
+    --primary: #1c8254;
+    --primary-dark: #14653f;
     --primary-light: #EAF5ED;
     --orange: #F39A36;
     --white: #FFFFFF;
     --background: #F5F8F5;
     --text: #26372C;
-    --text-light: #89948C;
+    --text-light: #66736b;
     --border: #E2EAE3;
 }
 
@@ -37,7 +37,7 @@ a {
 
 .register-banner {
     width: 42%;
-    background: linear-gradient(145deg, #176B39, #26934F);
+    background: linear-gradient(145deg, #14653f, #1c8254);
     padding: 50px 55px;
     color: var(--white);
     display: flex;
@@ -92,7 +92,7 @@ a {
 }
 
 .banner-tag {
-    font-size: 10px;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 2px;
     color: #D5EBDD;
@@ -112,7 +112,7 @@ a {
 
 .banner-content p {
     color: #E2F0E5;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.9;
     max-width: 390px;
 }
@@ -128,7 +128,7 @@ a {
     display: flex;
     align-items: center;
     gap: 13px;
-    font-size: 12px;
+    font-size: 13px;
     color: #F0F7F1;
 }
 
@@ -139,7 +139,7 @@ a {
 
 .banner-footer {
     color: #D5EBDD;
-    font-size: 11px;
+    font-size: 13px;
     position: relative;
     z-index: 1;
 }
@@ -165,7 +165,7 @@ a {
 
 .welcome {
     color: var(--primary);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
 }
@@ -179,7 +179,7 @@ a {
 
 .form-header p {
     color: var(--text-light);
-    font-size: 12px;
+    font-size: 13px;
     margin-top: 5px;
 }
 
@@ -192,7 +192,7 @@ a {
 
 .input-group label {
     display: block;
-    font-size: 11px;
+    font-size: 13px;
     color: var(--text);
     font-weight: 500;
     margin-bottom: 7px;
@@ -218,12 +218,12 @@ a {
 
 .input-box:focus-within {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(38, 147, 79, 0.09);
+    box-shadow: 0 0 0 3px rgba(28, 130, 84, 0.09);
 }
 
 .input-box>i {
-    color: #9AA69D;
-    font-size: 13px;
+    color: #66736b;
+    font-size: 14px;
 }
 
 .input-box input {
@@ -235,21 +235,21 @@ a {
     height: 100%;
     padding: 0 10px;
     font-family: inherit;
-    font-size: 11px;
+    font-size: 13px;
     color: var(--text);
 }
 
 .input-box input::placeholder {
-    color: #ADB7AF;
-    font-size: 10px;
+    color: #66736b;
+    font-size: 12px;
 }
 
 .toggle-password {
     border: none;
     background: transparent;
-    color: #89948C;
+    color: #66736b;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 /* TERMOS */
@@ -269,7 +269,7 @@ a {
 
 .terms label {
     color: var(--text-light);
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.7;
 }
 
@@ -281,7 +281,7 @@ a {
 /* MENSAGENS */
 
 .form-message {
-    font-size: 11px;
+    font-size: 13px;
     margin-bottom: 12px;
 }
 
@@ -290,7 +290,7 @@ a {
 }
 
 .form-message.error {
-    color: #D83B3B;
+    color: #b8402f;
 }
 
 .form-message.success {
@@ -307,7 +307,7 @@ a {
     border-radius: 9px;
     color: var(--white);
     font-family: inherit;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
     display: flex;
@@ -323,7 +323,7 @@ a {
 }
 
 .register-button i {
-    font-size: 11px;
+    font-size: 13px;
 }
 
 /* LINKS */
@@ -331,7 +331,7 @@ a {
 .login-link {
     text-align: center;
     margin-top: 23px;
-    font-size: 11px;
+    font-size: 13px;
     color: var(--text-light);
 }
 
@@ -345,8 +345,8 @@ a {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    color: #89948C;
-    font-size: 10px;
+    color: #66736b;
+    font-size: 12px;
     margin-top: 23px;
 }
 

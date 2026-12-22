@@ -25,7 +25,7 @@
         <!-- Lado da apresentação -->
         <section class="login-banner">
 
-            <a href="index.php" class="logo">
+            <a href="../../index.html" class="logo">
                 <i class="fa-solid fa-paw"></i>
                 <span>PetVida</span>
             </a>
@@ -88,7 +88,7 @@
                     </p>
                 </div>
 
-                <form action="#" method="POST" id="loginForm">
+                <form action="autenticar.php" method="post" data-demo="entrar">
 
                     <div class="input-group">
                         <label for="email">E-mail</label>
@@ -96,7 +96,8 @@
                         <div class="input-box">
                             <i class="fa-regular fa-envelope"></i>
 
-                            <input type="email" id="email" name="email" placeholder="seuemail@email.com" required>
+                            <input type="email" id="email" name="email" placeholder="seuemail@email.com"
+                                autocomplete="email" required>
                         </div>
                     </div>
 
@@ -106,9 +107,10 @@
                         <div class="input-box">
                             <i class="fa-solid fa-lock"></i>
 
-                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha"
+                                autocomplete="current-password" required>
 
-                            <button type="button" class="toggle-password" id="togglePassword"
+                            <button type="button" class="toggle-password" data-target="senha"
                                 aria-label="Mostrar senha">
                                 <i class="fa-regular fa-eye"></i>
                             </button>
@@ -126,11 +128,13 @@
                         </a>
                     </div>
 
-                    
-                    <a href="dashboard.html" type="submit" class="login-button">
-                         Entrar na minha conta
+                    <!-- PHP: escreva aqui a mensagem de erro, com a classe "error" -->
+                    <p class="form-message" role="status"></p>
+
+                    <button type="submit" class="login-button">
+                        Entrar na minha conta
                         <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                    </button>
 
                 </form>
 
@@ -152,7 +156,10 @@
 
     </main>
 
-    <script src="../assets/js/admin/login.js"></script>
+    <script src="../assets/js/admin/senha.js"></script>
+
+    <!-- Modo demonstração: apague esta linha quando o PHP desta página estiver pronto -->
+    <script src="../assets/js/demo.js"></script>
 
 </body>
 

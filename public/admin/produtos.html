@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Produtos | PetVida</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../assets/css/componentes.css">
+    <link rel="stylesheet" href="../assets/css/admin/dashboard.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-paw"></i>
+            <h2>Pet<span>Vida</span></h2>
+        </div>
+
+        <nav aria-label="Menu do painel">
+            <div class="menu-title">Clínica</div>
+
+            <a href="dashboard.html" class="menu-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="clientes.html" class="menu-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Clientes</span>
+            </a>
+
+            <a href="animais.html" class="menu-link">
+                <i class="fa-solid fa-dog"></i>
+                <span>Animais</span>
+            </a>
+
+            <a href="consultas.html" class="menu-link">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Consultas</span>
+            </a>
+
+            <a href="veterinarios.html" class="menu-link">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span>Veterinários</span>
+            </a>
+
+            <div class="menu-title">Loja</div>
+
+            <a href="produtos.html" class="menu-link active" aria-current="page">
+                <i class="fa-solid fa-box"></i>
+                <span>Produtos</span>
+            </a>
+
+            <a href="categorias.html" class="menu-link">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categorias</span>
+            </a>
+
+            <a href="pedidos.html" class="menu-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Pedidos</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../../index.html" class="menu-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Voltar ao site</span>
+            </a>
+
+            <a href="login.html" class="menu-link logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h1>Produtos</h1>
+                    <p>Itens à venda na loja do site</p>
+                </div>
+            </div>
+
+            <div class="admin-info">
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <small>Gerenciador</small>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="panel">
+
+            <div class="toolbar">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" data-busca placeholder="Buscar produto" aria-label="Buscar produto">
+                </div>
+
+                <select class="filter-select" data-filtro="categoria_id" aria-label="Filtrar por categoria">
+                    <option value="">Todas as categorias</option>
+                    <option value="1">Rações</option>
+                    <option value="2">Acessórios</option>
+                    <option value="3">Brinquedos</option>
+                    <option value="4">Higiene</option>
+                </select>
+
+                <button type="button" class="btn-primary" data-abrir="modal-produto" data-novo>
+                    <i class="fa-solid fa-plus"></i>
+                    Novo produto
+                </button>
+
+            </div>
+
+            <p class="list-count" data-contador data-singular="produto" data-plural="produtos">6 produtos</p>
+
+            <div class="table-container">
+                <table class="tabela-cartoes">
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th class="col-numero">Preço</th>
+                            <th class="col-numero">Estoque</th>
+                            <th class="col-acoes">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <!-- PHP: repita um <tr> destes para cada produto que vier do banco -->
+                    <tbody id="lista-produtos">
+
+                        <tr data-registro data-id="1" data-nome="Ração Premium para Cães" data-categoria_id="1" data-preco="89.90" data-estoque="24" data-descricao="Nutrição completa para seu cachorro." data-imagem="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=600">
+                            <td>
+                                <strong data-campo="nome">Ração Premium para Cães</strong>
+                                <small data-campo="descricao" data-sem-valor="Sem descrição">Nutrição completa para seu cachorro.</small>
+                            </td>
+                            <td data-rotulo="Categoria" data-campo="categoria_id">Rações</td>
+                            <td data-rotulo="Preço" class="col-numero" data-campo="preco" data-formato="moeda">R$ 89,90</td>
+                            <td data-rotulo="Estoque" class="col-numero" data-campo="estoque">24</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-produto" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="2" data-nome="Coleira Ajustável" data-categoria_id="2" data-preco="39.90" data-estoque="15" data-descricao="Conforto e segurança nos passeios." data-imagem="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600">
+                            <td>
+                                <strong data-campo="nome">Coleira Ajustável</strong>
+                                <small data-campo="descricao" data-sem-valor="Sem descrição">Conforto e segurança nos passeios.</small>
+                            </td>
+                            <td data-rotulo="Categoria" data-campo="categoria_id">Acessórios</td>
+                            <td data-rotulo="Preço" class="col-numero" data-campo="preco" data-formato="moeda">R$ 39,90</td>
+                            <td data-rotulo="Estoque" class="col-numero" data-campo="estoque">15</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-produto" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="3" data-nome="Brinquedo Interativo" data-categoria_id="3" data-preco="29.90" data-estoque="32" data-descricao="Diversão para seu companheiro." data-imagem="https://images.unsplash.com/photo-1535294435445-d7249524ef2e?w=600">
+                            <td>
+                                <strong data-campo="nome">Brinquedo Interativo</strong>
+                                <small data-campo="descricao" data-sem-valor="Sem descrição">Diversão para seu companheiro.</small>
+                            </td>
+                            <td data-rotulo="Categoria" data-campo="categoria_id">Brinquedos</td>
+                            <td data-rotulo="Preço" class="col-numero" data-campo="preco" data-formato="moeda">R$ 29,90</td>
+                            <td data-rotulo="Estoque" class="col-numero" data-campo="estoque">32</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-produto" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="4" data-nome="Kit de Higiene Pet" data-categoria_id="4" data-preco="49.90" data-estoque="9" data-descricao="Cuidados especiais no dia a dia." data-imagem="https://images.unsplash.com/photo-1601758123927-196a8f7e4b6c?w=600">
+                            <td>
+                                <strong data-campo="nome">Kit de Higiene Pet</strong>
+                                <small data-campo="descricao" data-sem-valor="Sem descrição">Cuidados especiais no dia a dia.</small>
+                            </td>
+                            <td data-rotulo="Categoria" data-campo="categoria_id">Higiene</td>
+                            <td data-rotulo="Preço" class="col-numero" data-campo="preco" data-formato="moeda">R$ 49,90</td>
+                            <td data-rotulo="Estoque" class="col-numero" data-campo="estoque">9</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-produto" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="5" data-nome="Petisco Natural de Frango" data-categoria_id="1" data-preco="18.50" data-estoque="40" data-descricao="Petisco assado, sem corantes." data-imagem="">
+                            <td>
+                                <strong data-campo="nome">Petisco Natural de Frango</strong>
+                                <small data-campo="descricao" data-sem-valor="Sem descrição">Petisco assado, sem corantes.</small>
+                            </td>
+                            <td data-rotulo="Categoria" data-campo="categoria_id">Rações</td>
+                            <td data-rotulo="Preço" class="col-numero" data-campo="preco" data-formato="moeda">R$ 18,50</td>
+                            <td data-rotulo="Estoque" class="col-numero" data-campo="estoque">40</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-produto" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="6" data-nome="Cama Macia Média" data-categoria_id="2" data-preco="129.00" data-estoque="6" data-descricao="Cama lavável para pets de até 15 kg." data-imagem="">
+                            <td>
+                                <strong data-campo="nome">Cama Macia Média</strong>
+                                <small data-campo="descricao" data-sem-valor="Sem descrição">Cama lavável para pets de até 15 kg.</small>
+                            </td>
+                            <td data-rotulo="Categoria" data-campo="categoria_id">Acessórios</td>
+                            <td data-rotulo="Preço" class="col-numero" data-campo="preco" data-formato="moeda">R$ 129,00</td>
+                            <td data-rotulo="Estoque" class="col-numero" data-campo="estoque">6</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-produto" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="empty-state" data-vazio hidden>Nenhum produto encontrado. Tente outra busca ou cadastre um novo.</p>
+
+        </section>
+
+        <footer>
+            <p>© 2026 PetVida - Sistema de Gestão Pet Shop e Clínica Veterinária.</p>
+        </footer>
+
+    </main>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- CADASTRAR E EDITAR (id vazio = novo, id preenchido = edição) -->
+    <dialog class="modal" id="modal-produto" aria-labelledby="titulo-produto"
+        data-titulo-novo="Novo produto" data-titulo-editar="Editar produto">
+        <div class="modal-body">
+
+            <div class="modal-header">
+                <h2 id="titulo-produto" data-titulo>Novo produto</h2>
+
+                <button type="button" class="btn-icon" data-fechar aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form action="produtos_salvar.php" method="post"
+                data-demo="salvar" data-demo-lista="lista-produtos" data-demo-aviso="Produto salvo.">
+
+                <input type="hidden" name="id">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="produto-nome">Nome do produto</label>
+                        <input type="text" id="produto-nome" name="nome" required autofocus>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="produto-categoria">Categoria</label>
+                        <!-- PHP: repita um <option> para cada categoria -->
+                        <select id="produto-categoria" name="categoria_id" required>
+                            <option value="">Selecione</option>
+                            <option value="1">Rações</option>
+                            <option value="2">Acessórios</option>
+                            <option value="3">Brinquedos</option>
+                            <option value="4">Higiene</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="produto-preco">Preço em reais</label>
+                        <input type="number" id="produto-preco" name="preco" placeholder="Ex: 89.90" step="0.01" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="produto-estoque">Quantidade em estoque</label>
+                        <input type="number" id="produto-estoque" name="estoque" step="1" min="0" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="produto-descricao">Descrição <small>(opcional)</small></label>
+                        <textarea id="produto-descricao" name="descricao" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="produto-imagem">Endereço da imagem <small>(opcional)</small></label>
+                        <input type="url" id="produto-imagem" name="imagem" placeholder="https://...">
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" data-fechar>Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar produto</button>
+                </div>
+
+            </form>
+
+        </div>
+    </dialog>
+
+
+    <!-- EXCLUIR -->
+    <dialog class="modal" id="modal-excluir" aria-labelledby="titulo-excluir">
+        <div class="modal-body">
+
+            <div class="modal-header">
+                <h2 id="titulo-excluir">Excluir produto</h2>
+            </div>
+
+            <p class="modal-text">O produto <strong data-nome-registro></strong> sairá da loja. Não dá para desfazer.</p>
+
+            <form action="produtos_excluir.php" method="post" class="modal-actions"
+                data-demo="excluir" data-demo-lista="lista-produtos" data-demo-aviso="Produto excluído.">
+
+                <input type="hidden" name="id">
+
+                <button type="button" class="btn-cancel" data-fechar>Cancelar</button>
+                <button type="submit" class="btn-danger">Excluir produto</button>
+
+            </form>
+
+        </div>
+    </dialog>
+
+
+    <!-- PHP: escreva aqui dentro a mensagem de sucesso ou de erro. Vazio, não aparece -->
+    <div class="aviso" id="aviso" role="status"></div>
+
+    <script src="../assets/js/menu.js"></script>
+    <script src="../assets/js/crud.js"></script>
+
+    <!-- Modo demonstração: apague esta linha quando o PHP desta página estiver pronto -->
+    <script src="../assets/js/demo.js"></script>
+
+</body>
+</html>

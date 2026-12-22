@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nova senha | PetVida</title>
+
+    <link rel="stylesheet" href="../assets/css/admin/esqueci-senha.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <main class="recovery-container">
+
+        <section class="recovery-card">
+
+            <a href="login.html" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar ao login
+            </a>
+
+            <div class="logo">
+                <i class="fa-solid fa-paw"></i>
+                <h1>Pet<span>Vida</span></h1>
+            </div>
+
+            <div class="icon-container">
+                <i class="fa-solid fa-key"></i>
+            </div>
+
+            <div class="heading">
+                <h2>Crie uma nova senha</h2>
+
+                <p>Escolha uma senha com pelo menos 8 caracteres.</p>
+            </div>
+
+            <form action="redefinir_senha_salvar.php" method="post"
+                data-demo="mensagem" data-demo-aviso="Senha alterada! Agora é só fazer login.">
+
+                <!-- PHP: coloque no value o código que veio no link do e-mail -->
+                <input type="hidden" name="token" value="">
+
+                <div class="form-group">
+                    <label for="senha">Nova senha</label>
+
+                    <div class="input-container">
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            placeholder="Mínimo de 8 caracteres"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button type="button" class="toggle-password" data-target="senha" aria-label="Mostrar senha">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmar_senha">Confirmar nova senha</label>
+
+                    <div class="input-container">
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="confirmar_senha"
+                            name="confirmar_senha"
+                            placeholder="Repita a nova senha"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button type="button" class="toggle-password" data-target="confirmar_senha" aria-label="Mostrar senha">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Salvar nova senha
+                </button>
+
+                <!-- PHP: escreva aqui a mensagem, com a classe "error" ou "success" -->
+                <p class="form-message" role="status"></p>
+
+            </form>
+
+            <div class="help-text">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Seus dados estão protegidos.</span>
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 PetVida - Cuidando de quem faz parte da sua família.
+        </footer>
+
+    </main>
+
+    <script src="../assets/js/admin/senha.js"></script>
+
+    <!-- Modo demonstração: apague esta linha quando o PHP desta página estiver pronto -->
+    <script src="../assets/js/demo.js"></script>
+
+</body>
+</html>

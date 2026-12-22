@@ -1,0 +1,516 @@
+/* =================================
+   COMPONENTES
+   Usados no painel administrativo e na área do cliente:
+   cores, botões, formulários, tabelas, modais e avisos.
+================================= */
+
+:root {
+    --green: #1c8254;
+    --green-dark: #14653f;
+    --green-light: #e7f5ec;
+    --orange: #f39a36;
+    --red: #b8402f;
+    --red-light: #fdeeeb;
+    --background: #f5f8f6;
+    --white: #ffffff;
+    --text: #26352b;
+    --muted: #66736b;
+    --border: #e4ebe6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid rgba(28, 130, 84, .45);
+    outline-offset: 2px;
+}
+
+
+/* BOTÕES */
+
+.btn-primary,
+.btn-outline,
+.btn-cancel,
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s, border-color .2s;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--green-dark);
+}
+
+.btn-outline {
+    background: var(--white);
+    color: var(--green);
+    border-color: #c3e2d1;
+    padding: 9px 14px;
+    font-size: 13px;
+}
+
+.btn-outline:hover {
+    border-color: var(--green);
+}
+
+.btn-cancel {
+    background: #eef2ef;
+    color: #4c5a51;
+}
+
+.btn-cancel:hover {
+    background: #e2e9e4;
+}
+
+.btn-danger {
+    background: var(--red);
+    color: var(--white);
+}
+
+.btn-danger:hover {
+    background: #973122;
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 15px;
+    transition: background .2s, color .2s;
+}
+
+.btn-icon:hover {
+    background: var(--green-light);
+    color: var(--green-dark);
+}
+
+.btn-icon.danger:hover {
+    background: var(--red-light);
+    color: var(--red);
+}
+
+
+/* FORMULÁRIOS */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #45534a;
+}
+
+.form-group label small {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid #d5dfd8;
+    background: var(--white);
+    padding: 11px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.form-group input,
+.form-group select {
+    height: 46px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--green);
+    outline: 3px solid rgba(28, 130, 84, .15);
+    outline-offset: 0;
+}
+
+.form-group input:disabled {
+    background: #f0f2f1;
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* TABELAS */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+td {
+    font-size: 14px;
+    padding: 14px 10px;
+    border-bottom: 1px solid #eff3f0;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+td strong {
+    display: block;
+    font-weight: 600;
+}
+
+td small {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.col-numero {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.col-data {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.col-acoes {
+    text-align: right;
+    white-space: nowrap;
+    width: 1%;
+}
+
+td summary {
+    color: var(--green);
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+td details ul {
+    list-style: none;
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* STATUS
+   A classe é o próprio status em minúsculas: status pendente */
+
+.status {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #4c5a51;
+    background: #eef2ef;
+}
+
+.status.pendente {
+    color: #87510c;
+    background: #fff1df;
+}
+
+.status.confirmada,
+.status.pago,
+.status.enviado {
+    color: #1d5f99;
+    background: #e6f1fc;
+}
+
+.status.realizada,
+.status.entregue,
+.status.ativo {
+    color: var(--green-dark);
+    background: #e2f4e9;
+}
+
+.status.cancelada,
+.status.cancelado {
+    color: #a33525;
+    background: var(--red-light);
+}
+
+
+/* MODAIS */
+
+.modal {
+    width: calc(100% - 32px);
+    max-width: 540px;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    border: none;
+    border-radius: 15px;
+    background: var(--white);
+    color: var(--text);
+    overflow-y: auto;
+}
+
+.modal::backdrop {
+    background: rgba(20, 35, 27, .55);
+}
+
+.modal[open] {
+    animation: abrir-modal .2s ease;
+}
+
+@keyframes abrir-modal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+.modal-body {
+    padding: 26px;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.modal-header h2 {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.modal-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #45534a;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.modal-text + .modal-actions {
+    margin-top: 24px;
+}
+
+
+/* LISTA VAZIA */
+
+.empty-state {
+    text-align: center;
+    padding: 34px 16px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* AVISO
+   Aparece sozinho quando tem texto dentro e some depois de alguns segundos */
+
+.aviso {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 2000;
+    max-width: min(380px, calc(100vw - 32px));
+    padding: 15px 20px;
+    border-radius: 11px;
+    border-left: 5px solid var(--orange);
+    background: #1e3329;
+    color: var(--white);
+    font-size: 14px;
+    box-shadow: 0 12px 32px rgba(20, 35, 27, .28);
+}
+
+.aviso:empty {
+    display: none;
+}
+
+.aviso small {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: #bdcfc3;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 640px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* 16px evita o zoom automático do iPhone ao tocar no campo */
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .modal-actions > * {
+        flex: 1;
+    }
+
+    /* Cada linha da tabela vira um cartão, com o nome da coluna ao lado */
+    .tabela-cartoes thead {
+        display: none;
+    }
+
+    .tabela-cartoes,
+    .tabela-cartoes tbody,
+    .tabela-cartoes tr {
+        display: block;
+    }
+
+    .tabela-cartoes tr {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .tabela-cartoes tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .tabela-cartoes td {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 18px;
+        width: auto;
+        padding: 6px 0;
+        border: none;
+        text-align: right;
+    }
+
+    .tabela-cartoes td::before {
+        content: attr(data-rotulo);
+        color: var(--muted);
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .tabela-cartoes td:first-child {
+        display: block;
+        text-align: left;
+        font-size: 15px;
+    }
+
+    .tabela-cartoes td:first-child::before,
+    .tabela-cartoes .col-acoes::before {
+        content: none;
+    }
+
+    .tabela-cartoes .col-acoes {
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .tabela-cartoes .col-acoes .btn-icon {
+        width: 44px;
+        height: 44px;
+        background: #f3f6f4;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

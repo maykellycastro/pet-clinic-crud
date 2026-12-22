@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clientes | PetVida</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../assets/css/componentes.css">
+    <link rel="stylesheet" href="../assets/css/admin/dashboard.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-paw"></i>
+            <h2>Pet<span>Vida</span></h2>
+        </div>
+
+        <nav aria-label="Menu do painel">
+            <div class="menu-title">Clínica</div>
+
+            <a href="dashboard.html" class="menu-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="clientes.html" class="menu-link active" aria-current="page">
+                <i class="fa-solid fa-users"></i>
+                <span>Clientes</span>
+            </a>
+
+            <a href="animais.html" class="menu-link">
+                <i class="fa-solid fa-dog"></i>
+                <span>Animais</span>
+            </a>
+
+            <a href="consultas.html" class="menu-link">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Consultas</span>
+            </a>
+
+            <a href="veterinarios.html" class="menu-link">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span>Veterinários</span>
+            </a>
+
+            <div class="menu-title">Loja</div>
+
+            <a href="produtos.html" class="menu-link">
+                <i class="fa-solid fa-box"></i>
+                <span>Produtos</span>
+            </a>
+
+            <a href="categorias.html" class="menu-link">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categorias</span>
+            </a>
+
+            <a href="pedidos.html" class="menu-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Pedidos</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../../index.html" class="menu-link">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Voltar ao site</span>
+            </a>
+
+            <a href="login.html" class="menu-link logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h1>Clientes</h1>
+                    <p>Tutores cadastrados na clínica e na loja</p>
+                </div>
+            </div>
+
+            <div class="admin-info">
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <small>Gerenciador</small>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="panel">
+
+            <div class="toolbar">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" data-busca placeholder="Buscar por nome, e-mail ou CPF" aria-label="Buscar por nome, e-mail ou CPF">
+                </div>
+
+                <button type="button" class="btn-primary" data-abrir="modal-cliente" data-novo>
+                    <i class="fa-solid fa-plus"></i>
+                    Novo cliente
+                </button>
+
+            </div>
+
+            <p class="list-count" data-contador data-singular="cliente" data-plural="clientes">6 clientes</p>
+
+            <div class="table-container">
+                <table class="tabela-cartoes">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Telefone</th>
+                            <th>CPF</th>
+                            <th class="col-numero">Animais</th>
+                            <th class="col-acoes">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <!-- PHP: repita um <tr> destes para cada cliente que vier do banco -->
+                    <tbody id="lista-clientes">
+
+                        <tr data-registro data-id="1" data-nome="Maria Silva" data-email="maria.silva@email.com" data-telefone="(67) 90000-0001" data-cpf="111.222.333-01" data-endereco="Rua das Garças, 120, Centro">
+                            <td>
+                                <strong data-campo="nome">Maria Silva</strong>
+                                <small data-campo="email">maria.silva@email.com</small>
+                            </td>
+                            <td data-rotulo="Telefone" class="col-data" data-campo="telefone">(67) 90000-0001</td>
+                            <td data-rotulo="CPF" class="col-data" data-campo="cpf">111.222.333-01</td>
+                            <td data-rotulo="Animais" class="col-numero" data-demo-novo="0">2</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-cliente" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="2" data-nome="João Santos" data-email="joao.santos@email.com" data-telefone="(67) 90000-0002" data-cpf="111.222.333-02" data-endereco="Av. Afonso Pena, 2400, Centro">
+                            <td>
+                                <strong data-campo="nome">João Santos</strong>
+                                <small data-campo="email">joao.santos@email.com</small>
+                            </td>
+                            <td data-rotulo="Telefone" class="col-data" data-campo="telefone">(67) 90000-0002</td>
+                            <td data-rotulo="CPF" class="col-data" data-campo="cpf">111.222.333-02</td>
+                            <td data-rotulo="Animais" class="col-numero" data-demo-novo="0">1</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-cliente" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="3" data-nome="Ana Costa" data-email="ana.costa@email.com" data-telefone="(67) 90000-0003" data-cpf="111.222.333-03" data-endereco="Rua Bahia, 875, Jardim dos Estados">
+                            <td>
+                                <strong data-campo="nome">Ana Costa</strong>
+                                <small data-campo="email">ana.costa@email.com</small>
+                            </td>
+                            <td data-rotulo="Telefone" class="col-data" data-campo="telefone">(67) 90000-0003</td>
+                            <td data-rotulo="CPF" class="col-data" data-campo="cpf">111.222.333-03</td>
+                            <td data-rotulo="Animais" class="col-numero" data-demo-novo="0">1</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-cliente" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="4" data-nome="Pedro Lima" data-email="pedro.lima@email.com" data-telefone="(67) 90000-0004" data-cpf="111.222.333-04" data-endereco="Rua 14 de Julho, 1530, Centro">
+                            <td>
+                                <strong data-campo="nome">Pedro Lima</strong>
+                                <small data-campo="email">pedro.lima@email.com</small>
+                            </td>
+                            <td data-rotulo="Telefone" class="col-data" data-campo="telefone">(67) 90000-0004</td>
+                            <td data-rotulo="CPF" class="col-data" data-campo="cpf">111.222.333-04</td>
+                            <td data-rotulo="Animais" class="col-numero" data-demo-novo="0">1</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-cliente" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="5" data-nome="Carla Nogueira" data-email="carla.nogueira@email.com" data-telefone="(67) 90000-0005" data-cpf="111.222.333-05" data-endereco="">
+                            <td>
+                                <strong data-campo="nome">Carla Nogueira</strong>
+                                <small data-campo="email">carla.nogueira@email.com</small>
+                            </td>
+                            <td data-rotulo="Telefone" class="col-data" data-campo="telefone">(67) 90000-0005</td>
+                            <td data-rotulo="CPF" class="col-data" data-campo="cpf">111.222.333-05</td>
+                            <td data-rotulo="Animais" class="col-numero" data-demo-novo="0">1</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-cliente" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-registro data-id="6" data-nome="Rafael Duarte" data-email="rafael.duarte@email.com" data-telefone="(67) 90000-0006" data-cpf="111.222.333-06" data-endereco="Rua Ceará, 410, Santa Fé">
+                            <td>
+                                <strong data-campo="nome">Rafael Duarte</strong>
+                                <small data-campo="email">rafael.duarte@email.com</small>
+                            </td>
+                            <td data-rotulo="Telefone" class="col-data" data-campo="telefone">(67) 90000-0006</td>
+                            <td data-rotulo="CPF" class="col-data" data-campo="cpf">111.222.333-06</td>
+                            <td data-rotulo="Animais" class="col-numero" data-demo-novo="0">1</td>
+                            <td class="col-acoes">
+                                <button type="button" class="btn-icon" data-abrir="modal-cliente" aria-label="Editar" title="Editar">
+                                    <i class="fa-solid fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon danger" data-abrir="modal-excluir" aria-label="Excluir" title="Excluir">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="empty-state" data-vazio hidden>Nenhum cliente encontrado. Tente outra busca ou cadastre um novo.</p>
+
+        </section>
+
+        <footer>
+            <p>© 2026 PetVida - Sistema de Gestão Pet Shop e Clínica Veterinária.</p>
+        </footer>
+
+    </main>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- CADASTRAR E EDITAR (id vazio = novo, id preenchido = edição) -->
+    <dialog class="modal" id="modal-cliente" aria-labelledby="titulo-cliente"
+        data-titulo-novo="Novo cliente" data-titulo-editar="Editar cliente">
+        <div class="modal-body">
+
+            <div class="modal-header">
+                <h2 id="titulo-cliente" data-titulo>Novo cliente</h2>
+
+                <button type="button" class="btn-icon" data-fechar aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form action="clientes_salvar.php" method="post"
+                data-demo="salvar" data-demo-lista="lista-clientes" data-demo-aviso="Cliente salvo.">
+
+                <input type="hidden" name="id">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="cliente-nome">Nome completo</label>
+                        <input type="text" id="cliente-nome" name="nome" autocomplete="off" required autofocus>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cliente-email">E-mail</label>
+                        <input type="email" id="cliente-email" name="email" autocomplete="off" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cliente-telefone">Telefone</label>
+                        <input type="tel" id="cliente-telefone" name="telefone" placeholder="(67) 99999-9999" maxlength="15" data-mascara="telefone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cliente-cpf">CPF</label>
+                        <input type="text" id="cliente-cpf" name="cpf" placeholder="000.000.000-00" minlength="14" maxlength="14" inputmode="numeric" data-mascara="cpf" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cliente-endereco">Endereço <small>(opcional)</small></label>
+                        <input type="text" id="cliente-endereco" name="endereco">
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" data-fechar>Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar cliente</button>
+                </div>
+
+            </form>
+
+        </div>
+    </dialog>
+
+
+    <!-- EXCLUIR -->
+    <dialog class="modal" id="modal-excluir" aria-labelledby="titulo-excluir">
+        <div class="modal-body">
+
+            <div class="modal-header">
+                <h2 id="titulo-excluir">Excluir cliente</h2>
+            </div>
+
+            <p class="modal-text">O cadastro de <strong data-nome-registro></strong> será apagado. Não dá para desfazer.</p>
+
+            <form action="clientes_excluir.php" method="post" class="modal-actions"
+                data-demo="excluir" data-demo-lista="lista-clientes" data-demo-aviso="Cliente excluído.">
+
+                <input type="hidden" name="id">
+
+                <button type="button" class="btn-cancel" data-fechar>Cancelar</button>
+                <button type="submit" class="btn-danger">Excluir cliente</button>
+
+            </form>
+
+        </div>
+    </dialog>
+
+
+    <!-- PHP: escreva aqui dentro a mensagem de sucesso ou de erro. Vazio, não aparece -->
+    <div class="aviso" id="aviso" role="status"></div>
+
+    <script src="../assets/js/menu.js"></script>
+    <script src="../assets/js/mascaras.js"></script>
+    <script src="../assets/js/crud.js"></script>
+
+    <!-- Modo demonstração: apague esta linha quando o PHP desta página estiver pronto -->
+    <script src="../assets/js/demo.js"></script>
+
+</body>
+</html>
